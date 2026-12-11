@@ -1,0 +1,40 @@
+
+=== [f6b_lentos] qwen3.8_27b  2026-12-10 21:21:41
+   cargado en 24.9 s {'gpu_dedicada_gb': 28.59, 'gpu_compartida_gb': 3.58, 'proc_gpu_dedicada_gb': 23.96, 'proc_gpu_compartida_gb': 0.8, 'ram_libre_gb': 29.4}
+   h1_talud_infinito      0.00  551.32 s  12288 tok
+   h2_disponibilidad      1.00  13.85 s  368 tok
+   h3_mezcla              1.00  30.09 s  816 tok
+   h4_hoek_brown          0.00  497.85 s  12288 tok
+   h5_combinatoria        1.00  97.19 s  2266 tok
+   h6_calendario          1.00  129.36 s  3143 tok
+   hc1_desurvey           0.00  544.78 s  12288 tok
+   hc2_composito          1.00  130.8 s  2950 tok
+   hc3_calculadora        1.00  456.5 s  10202 tok
+   l1_max_rqd             0.00  716.76 s  12288 tok
+   l2_contar              0.00  547.96 s  12288 tok
+   l3_sumar               0.00  531.83 s  12288 tok
+   a1_tres_ciudades       1.00  21.19 s
+   a2_cadena              1.00  23.53 s
+   i1_restricciones       1.00  35.35 s  814 tok
+   NOTA MEDIA 0.6
+
+=== [f6b_lentos] qwen3.8_flash_next  2026-12-10 22:34:43
+   cargado en 334.7 s {'gpu_dedicada_gb': 66.9, 'gpu_compartida_gb': 3.58, 'proc_gpu_dedicada_gb': 62.76, 'proc_gpu_compartida_gb': 1.12, 'ram_libre_gb': 0.54}
+   h1_talud_infinito      0.00  677.52 s  12288 tok
+   h2_disponibilidad      1.00  31.22 s  525 tok
+   h3_mezcla              1.00  51.12 s  725 tok
+   h4_hoek_brown          1.00  94.52 s  1659 tok
+   h5_combinatoria        1.00  72.71 s  973 tok
+   h6_calendario          1.00  235.41 s  3165 tok
+   hc1_desurvey           0.00  669.44 s  12288 tok
+   hc2_composito          0.00  617.02 s  12288 tok
+   hc3_calculadora        1.00  257.17 s  5141 tok
+   l1_max_rqd             0.00  769.81 s  12288 tok
+   l2_contar              0.00  672.92 s  12288 tok
+   l3_sumar               1.00  570.65 s  10377 tok
+   a1_tres_ciudades       1.00  24.39 s
+   a2_cadena              1.00  28.12 s
+   i1_restricciones       1.00  24.99 s  479 tok
+   NOTA MEDIA 0.667
+
+FIN f6b_lentos 2026-12-11 00:00:48

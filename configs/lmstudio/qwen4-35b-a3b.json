@@ -1,0 +1,89 @@
+{
+  "preset": "",
+  "operation": {
+    "fields": [
+      {
+        "key": "ext.virtualModel.customField.qwen.qwen435bA3b.reasoningEffort",
+        "value": "low"
+      }
+    ]
+  },
+  "load": {
+    "fields": [
+      {
+        "key": "llm.load.llama.keepModelInMemory",
+        "value": false
+      },
+      {
+        "key": "llm.load.llama.flashAttention",
+        "value": true
+      },
+      {
+        "key": "llm.load.llama.evalBatchSize",
+        "value": 4096
+      },
+      {
+        "key": "llm.load.llama.physicalBatchSize",
+        "value": 2048
+      },
+      {
+        "key": "llm.load.numParallelSessions",
+        "value": 4
+      },
+      {
+        "key": "llm.load.llama.speculativeDecoding.draftMtp",
+        "value": true
+      },
+      {
+        "key": "llm.load.llama.speculativeDecoding.draftSimple",
+        "value": false
+      },
+      {
+        "key": "llm.load.llama.speculativeDecoding.draftDflashSidecar",
+        "value": false
+      },
+      {
+        "key": "llm.load.llama.speculativeDecoding.draftDsparkSidecar",
+        "value": false
+      },
+      {
+        "key": "llm.load.llama.speculativeDecoding.draftMtpSidecar",
+        "value": false
+      },
+      {
+        "key": "llm.load.llama.speculativeDecoding.draftModel",
+        "value": ""
+      },
+      {
+        "key": "llm.load.llama.speculativeDecoding.draftMaxTokens",
+        "value": 2
+      },
+      {
+        "key": "llm.load.llama.speculativeDecoding.draftMinTokens",
+        "value": 0
+      },
+      {
+        "key": "llm.load.llama.speculativeDecoding.draftMinContinueProbability",
+        "value": 0
+      },
+      {
+        "key": "llm.load.llama.kCacheQuantizationType",
+        "value": {
+          "checked": true,
+          "value": "q8_0"
+        }
+      },
+      {
+        "key": "llm.load.llama.vCacheQuantizationType",
+        "value": {
+          "checked": true,
+          "value": "q8_0"
+        }
+      },
+      {
+        "key": "llm.load.contextLength",
+        "value": 1048576
+      }
+    ]
+  }
+}

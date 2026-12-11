@@ -1,0 +1,21 @@
+{
+  "CONSENT": true,
+  "models": {
+    "gufo: Qwen4 35B A3B (1M)": {
+      "enabled": true,
+      "comments": "Start gufo first (gufo/gufo-server.bat: 1M context, 1 request at a time)",
+      "apiStyle": "chatCompletions",
+      "baseUrl": "http://127.0.0.1:8080/v1",
+      "apiKey": null,
+      "model": "Qwen4-35B-A3B",
+      "maxContextLength": 1048576,
+      "maxOutputTokens": 32768,
+      "vision": false,
+      "reasoningLevels": [
+        "low",
+        "high",
+        "xhigh"
+      ]
+    }
+  }
+}

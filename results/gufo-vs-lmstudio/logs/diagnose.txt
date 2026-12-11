@@ -1,0 +1,95 @@
+=== Gufo Diagnostics ===
+Engine Revision : unknown
+Schema Version  : 1.0.0
+Timestamp       : 2026-12-10T23:01:29Z
+Overall Status  : [PASS]
+
+=== Machine Fingerprint ===
+Fingerprint ID      : <redacted>
+Target Platform     : x86_64-windows (Windows 10.0.26300)
+CPU Model           : AMD RYZEN AI MAX+ 395 w/ Radeon 8060S (32 threads)
+GPU Architecture    : AMD Radeon(TM) 8060S Graphics [gfx1151, 20 CUs]
+Pinned Toolchain    : ROCm 10.1.0
+
+=== Hardware and Software Inventory ===
+
+CPU Model           : AMD RYZEN AI MAX+ 395 w/ Radeon 8060S (32 threads, x86_64)
+System Memory       : 63 GiB (LPDDR5X (Unified))
+GPU Model           : AMD Radeon(TM) 8060S Graphics [gfx1151, 20 CUs] (available)
+OS Release          : Windows 10.0.26300
+ROCm Version        : 10.1.0
+
+=== Compatibility Verdict: [supported] ===
+
+  - platform [supported]
+      Detected   : x86_64-windows
+      Required   : x86_64-linux or x86_64-windows
+  - gpu [supported]
+      Detected   : gfx1151
+      Required   : gfx1151
+  - kernel_driver [supported]
+      Detected   : AMD display driver: loaded
+      Required   : AMD display driver: loaded
+
+--- Checks ---
+  [PASS] platform: Supported architecture: Windows x86-64
+      - targetArchitecture: x86_64-windows
+  [PASS] system: Host operating system and kernel identified
+      - kernelRelease: 10.0.26300
+      - osName: Windows
+  [PASS] cpu: CPU processor topology queried
+      - logicalCores: 32
+      - modelName: AMD RYZEN AI MAX+ 395 w/ Radeon 8060S
+      - physicalCores: 16
+  [PASS] memory: Host unified memory pool identified
+      - availableBytes: 51275079680
+      - memoryType: LPDDR5X (Unified)
+      - totalBytes: 68340748288
+  [PASS] gpu: Detected AMD Strix Halo GPU (gfx1151)
+      - architecture: gfx1151
+      - computeUnits: 20
+      - driverName: AMD display driver
+      - name: AMD Radeon(TM) 8060S Graphics
+      - pciId: unavailable
+      - powerMode: unavailable
+  [PASS] npu: XDNA NPU xrt0 opens through XRT
+      - devices: 1
+      - driver: NPU Strix Halo
+      - firmware: 
+      - node: xrt0
+      - pciId: 
+      - xrtDevice: NPU Strix Halo
+  [PASS] toolchain: Toolchain and driver stack verified
+      - amdgpuStatus: loaded
+      - kernelRelease: 10.0.26300
+      - rocmVersion: 10.1.0
+Extension API: 0.3.76
+Extension selection: discovery
+Built extensions:
+  deepseek41flash 0.7.0 (src/models/deepseek41flash)
+  embedding_gemma2 0.1.0 (src/models/embedding_gemma2)
+  inkling2 0.1.0 (src/models/inkling2)
+  loom 0.3.6 (src/models/loom)
+  minimax_h3 0.1.0 (src/models/minimax_h3)
+  qwen 0.1.0 (src/models/qwen)
+  qwen38_flash_next 0.1.0 (src/models/qwen38_flash_next)
+  qwen3_asr 0.1.0 (src/models/qwen3_asr)
+  qwen3_reranker 0.1.0 (src/models/qwen3_reranker)
+  qwen3_tts 0.1.0 (src/models/qwen3_tts)
+  qwen4_35b_a3b 0.1.0 (src/models/qwen4_35b_a3b)
+  qwen_image_21 0.1.0 (src/models/qwen_image_21)
+  provider deepseek41: available
+  provider embeddinggemma-2: available
+  provider inkling2: available
+  provider loom-text: available
+  provider minimax-h3: available
+  provider qwen27-q4: available
+  provider flash-next-q4: available
+  provider qwen3-asr: available
+  provider qwen3-reranker: available
+  provider qwen3-tts: available
+  provider qwen4-35b-a3b-q4: available
+  provider qwen-image-21: available
+  shared key gguf:qwen4exp (text_generation): the first probe to accept a file serves it, asked in this order
+    1. flash-next-q4 (qwen38_flash_next), skipped for files with unsized tensors
+    2. qwen4-35b-a3b-q4 (qwen4_35b_a3b), skipped for files with unsized tensors

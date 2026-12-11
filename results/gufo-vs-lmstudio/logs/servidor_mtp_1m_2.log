@@ -1,0 +1,16 @@
+gufo mtp, contexto 1048576, sesiones 2, http://127.0.0.1:8080/v1
+2026-12-11 00:41:56 [INFO] [gpu] event=queue_budget kind=llm observed=0 budget=8 expected_max=3 cap=2
+2026-12-11 00:41:56 [INFO] [loader] event=load_started kind=text artifact=C:\Gufo\modelos\Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf rss_mib=0 host_available_mib=0
+2026-12-11 00:42:07 [INFO] [loader] event=load_phase phase=sessions rss_mib=0 host_available_mib=0
+2026-12-11 00:42:07 [INFO] [loader] event=state_capacity hip_free_bytes=87107756032 dxgi_budget_bytes=118891233280 dxgi_usage_bytes=28510838784 host_available_bytes=45604151296 host_margin_bytes=5905580032 admission_free_bytes=87107756032 capacity_bytes=85751690240 per_request_bytes=24567275304 deferred_scratch_bytes=1356065792
+2026-12-11 00:42:07 [INFO] [loader] event=state_capacity hip_free_bytes=87107756032 dxgi_budget_bytes=118891233280 dxgi_usage_bytes=28510838784 host_available_bytes=45604114432 host_margin_bytes=5905580032 admission_free_bytes=87107756032 capacity_bytes=85751690240 per_request_bytes=24567275304 deferred_scratch_bytes=1356065792
+2026-12-11 00:42:07 [INFO] [cache] schema=component-cache-v1 event=transfer_resources native_streams=3 event_leases=37 allocation=eager restore_engine=none
+2026-12-11 00:42:07 [INFO] [cache] schema=component-cache-v1 event=row_storage mode=backing
+2026-12-11 00:42:36 [INFO] [loader] event=state_capacity hip_free_bytes=29124935680 dxgi_budget_bytes=118891233280 dxgi_usage_bytes=77399863296 host_available_bytes=31145697280 host_margin_bytes=5905580032 admission_free_bytes=29124935680 capacity_bytes=27768869888 per_request_bytes=24567275304 deferred_scratch_bytes=1356065792
+2026-12-11 00:42:36 [INFO] [cache] schema=component-cache-v1 event=ram_admission requested_bytes=22802057216 host_ceiling_bytes=26850729984 owned_manifest_bytes=0 slot_pinned_bytes=0 staging_capacity_bytes=0 ledger_ram_bytes=31574 borrowable_bytes=0 proposed_grant_bytes=15572848640 additional_bytes=15572848640
+2026-12-11 00:42:37 [INFO] [cache] schema=component-cache-v1 event=backing_prepared committed_bytes=2277244928 long_term_pinned_bytes=0 capacity_bytes=13796179968 backing=host_pages prepare_ms=849
+2026-12-11 00:42:37 [INFO] [cache] schema=component-cache-v1 event=configured sessions=2 snapshot_entries=128 capacity_bytes=15572848640 staging_capacity_bytes=0 automatic_bytes=15572848640 max_bytes=26850729984 disk_capacity_bytes=0 disk_metadata_allowance_bytes=0 slot_pinned_bytes=0 owned_manifest_bytes=0 ram_cache=on disk_backing_bytes=0 borrowable_bytes=0 own_grant_bytes=15572848640
+2026-12-11 00:42:37 [INFO] [loader] event=structured_output_prepared vocabulary_tokens=248320 prepare_ms=75.0 rss_delta_kib=0 rss_mib=0 host_available_mib=0
+2026-12-11 00:42:37 [INFO] [sampling] event=defaults thinking=on temperature=1 top_k=20 top_p=0.95 min_p=0 min_keep=0 seed=-1 repeat_penalty=1 repeat_last_n=64 frequency_penalty=0 presence_penalty=0
+2026-12-11 00:42:37 [INFO] [loader] event=load_completed kind=text elapsed_ms=40730 monotonic_us=74137703733 model=Qwen4-35B-A3B sessions=2 context_tokens=1048576 speculative=mtp draft_limit=7 disk_cache=off rss_mib=0 host_available_mib=0 gpu_device_used_mib=86798 gpu_device_total_mib=110230
+2026-12-11 00:42:37 [INFO] [server] event=listening monotonic_us=74137704544 address=http://127.0.0.1:8080 max_connections=16 max_body_bytes=8388608

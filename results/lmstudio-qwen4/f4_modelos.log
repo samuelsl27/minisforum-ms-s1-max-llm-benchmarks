@@ -1,0 +1,112 @@
+
+=== [f4_modelos] qwen4_q4  2026-12-10 16:08:01
+   cargado en 18.0 s {'gpu_dedicada_gb': 30.32, 'gpu_compartida_gb': 3.76, 'proc_gpu_dedicada_gb': 26.75, 'proc_gpu_compartida_gb': 0.31, 'ram_libre_gb': 29.09}
+   speed 512 {'prompt_tokens': 582, 'pp_tps': 947.9, 'tg_tps': 62.92, 'ttft_s': 0.614, 'error': None}
+   speed 16384 {'prompt_tokens': 16604, 'pp_tps': 1046.3, 'tg_tps': 61.59, 'ttft_s': 15.869, 'error': None}
+   m1_talud               1.00  7.29 s  525 tok
+   m2_acopio              1.00  5.39 s  373 tok
+   m3_flota               1.00  16.97 s  1140 tok
+   m4_darcy               1.00  7.13 s  526 tok
+   m5_dados               1.00  3.64 s  268 tok
+   c1_rqd                 1.00  10.33 s  761 tok
+   c2_intervalos          1.00  7.73 s  530 tok
+   c3_dms                 1.00  38.41 s  2517 tok
+   e1_sondeo              1.00  2.87 s  183 tok
+   f1_vinetas             1.00  6.3 s  392 tok
+   f2_json                1.00  0.7 s  41 tok
+   k1_geologia            1.00  6.31 s  411 tok
+   t1_tiempo              1.00  1.71 s
+   t2_sondeos             1.00  1.87 s
+   t3_resultado           1.00  0.74 s
+   t4_sin_herramienta     1.00  0.56 s
+   NOTA MEDIA 1.0
+
+=== [f4_modelos] qwen4_q8  2026-12-10 16:10:58
+   cargado en 33.4 s {'gpu_dedicada_gb': 47.23, 'gpu_compartida_gb': 3.76, 'proc_gpu_dedicada_gb': 43.61, 'proc_gpu_compartida_gb': 0.31, 'ram_libre_gb': 14.31}
+   speed 512 {'prompt_tokens': 582, 'pp_tps': 747.1, 'tg_tps': 48.15, 'ttft_s': 0.779, 'error': None}
+   speed 16384 {'prompt_tokens': 16603, 'pp_tps': 953.9, 'tg_tps': 47.64, 'ttft_s': 17.405, 'error': None}
+   m1_talud               1.00  9.84 s  526 tok
+   m2_acopio              1.00  8.0 s  432 tok
+   m3_flota               1.00  18.5 s  961 tok
+   m4_darcy               1.00  9.48 s  529 tok
+   m5_dados               1.00  5.38 s  293 tok
+   c1_rqd                 1.00  7.37 s  410 tok
+   c2_intervalos          1.00  12.53 s  684 tok
+   c3_dms                 0.00  167.13 s  8192 tok
+   e1_sondeo              0.83  4.78 s  239 tok
+   f1_vinetas             1.00  9.16 s  477 tok
+   f2_json                1.00  1.41 s  66 tok
+   k1_geologia            1.00  8.74 s  446 tok
+   t1_tiempo              1.00  1.77 s
+   t2_sondeos             1.00  1.92 s
+   t3_resultado           1.00  2.55 s
+   t4_sin_herramienta     1.00  0.71 s
+   NOTA MEDIA 0.927
+
+=== [f4_modelos] qwen3.6_35b_a3b  2026-12-10 16:16:49
+   cargado en 22.1 s {'gpu_dedicada_gb': 28.36, 'gpu_compartida_gb': 3.76, 'proc_gpu_dedicada_gb': 24.56, 'proc_gpu_compartida_gb': 0.34, 'ram_libre_gb': 29.91}
+   speed 512 {'prompt_tokens': 570, 'pp_tps': 1380.1, 'tg_tps': 70.31, 'ttft_s': 0.413, 'error': None}
+   speed 16384 {'prompt_tokens': 16593, 'pp_tps': 1610.8, 'tg_tps': 61.26, 'ttft_s': 10.301, 'error': None}
+   m1_talud               1.00  65.98 s  4531 tok
+   m2_acopio              1.00  77.93 s  5341 tok
+   m3_flota               0.00  119.89 s  8192 tok
+   m4_darcy               1.00  58.98 s  4125 tok
+   m5_dados               1.00  47.08 s  3314 tok
+   c1_rqd                 1.00  18.47 s  1301 tok
+   c2_intervalos          1.00  29.04 s  2057 tok
+   c3_dms                 1.00  70.31 s  4911 tok
+   e1_sondeo              1.00  31.1 s  2176 tok
+   f1_vinetas             1.00  34.36 s  2430 tok
+   f2_json                1.00  3.19 s  219 tok
+   k1_geologia            1.00  27.29 s  1918 tok
+   t1_tiempo              1.00  6.18 s
+   t2_sondeos             1.00  14.01 s
+   t3_resultado           1.00  0.73 s
+   t4_sin_herramienta     1.00  3.14 s
+   NOTA MEDIA 0.938
+
+=== [f4_modelos] qwen3.8_27b  2026-12-10 16:27:55
+   cargado en 19.3 s {'gpu_dedicada_gb': 27.54, 'gpu_compartida_gb': 3.76, 'proc_gpu_dedicada_gb': 23.96, 'proc_gpu_compartida_gb': 0.8, 'ram_libre_gb': 32.42}
+   speed 512 {'prompt_tokens': 612, 'pp_tps': 343.6, 'tg_tps': 21.56, 'ttft_s': 1.781, 'error': None}
+   speed 16384 {'prompt_tokens': 16634, 'pp_tps': 309.3, 'tg_tps': 21.17, 'ttft_s': 53.774, 'error': None}
+   m1_talud               1.00  21.73 s  558 tok
+   m2_acopio              1.00  12.88 s  343 tok
+   m3_flota               1.00  236.59 s  5275 tok
+   m4_darcy               1.00  16.95 s  482 tok
+   m5_dados               1.00  11.78 s  318 tok
+   c1_rqd                 1.00  30.55 s  736 tok
+   c2_intervalos          1.00  20.62 s  522 tok
+   c3_dms                 0.00  360.7 s  8192 tok
+   e1_sondeo              1.00  17.09 s  422 tok
+   f1_vinetas             1.00  10.93 s  274 tok
+   f2_json                1.00  4.17 s  102 tok
+   k1_geologia            1.00  18.21 s  412 tok
+   t1_tiempo              1.00  5.61 s
+   t2_sondeos             1.00  5.23 s
+   t3_resultado           1.00  3.37 s
+   t4_sin_herramienta     1.00  1.85 s
+   NOTA MEDIA 0.938
+
+=== [f4_modelos] qwen3.8_flash_next  2026-12-10 16:42:52
+   cargado en 264.4 s {'gpu_dedicada_gb': 67.22, 'gpu_compartida_gb': 3.76, 'proc_gpu_dedicada_gb': 63.67, 'proc_gpu_compartida_gb': 0.22, 'ram_libre_gb': 0.33}
+   speed 512 {'prompt_tokens': 613, 'pp_tps': 69.3, 'tg_tps': 17.05, 'ttft_s': 8.841, 'error': None}
+   speed 16384 {'prompt_tokens': 16633, 'pp_tps': 489.7, 'tg_tps': 19.51, 'ttft_s': 33.966, 'error': None}
+   m1_talud               1.00  28.96 s  550 tok
+   m2_acopio              1.00  22.65 s  464 tok
+   m3_flota               1.00  73.36 s  1541 tok
+   m4_darcy               1.00  23.51 s  484 tok
+   m5_dados               1.00  15.68 s  319 tok
+   c1_rqd                 1.00  22.44 s  461 tok
+   c2_intervalos          1.00  21.62 s  444 tok
+   c3_dms                 0.00  390.75 s  8192 tok
+   e1_sondeo              1.00  19.51 s  385 tok
+   f1_vinetas             1.00  16.92 s  345 tok
+   f2_json                1.00  5.06 s  95 tok
+   k1_geologia            1.00  19.75 s  396 tok
+   t1_tiempo              1.00  5.99 s
+   t2_sondeos             1.00  21.86 s
+   t3_resultado           1.00  5.03 s
+   t4_sin_herramienta     1.00  2.74 s
+   NOTA MEDIA 0.938
+
+FIN f4_modelos 2026-12-10 17:00:39

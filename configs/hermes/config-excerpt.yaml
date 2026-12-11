@@ -1,0 +1,26 @@
+# Hermes Agent: only the keys changed for these tests (file: %LOCALAPPDATA%\hermes\config.yaml).
+# Everything else in the file (other models, MCP servers, plugins) was left as it was.
+
+model:
+  default: "qwen/qwen4-35b-a3b"          # LM Studio stays the default provider
+  # context_length is NOT pinned for LM Studio on purpose: Hermes reads it from the loaded model (1048576)
+
+agent:
+  reasoning_effort: "low"                 # the desktop app uses this as the starting effort of each session
+  reasoning_overrides:
+    "qwen/qwen4-35b-a3b": "low"           # LM Studio model id (CLI and gateway; in the desktop app the session selector wins)
+    "Qwen4-35B-A3B": "low"                # gufo model id
+
+providers:
+  lmstudio:
+    model: qwen/qwen4-35b-a3b
+    models:
+      qwen/qwen4-35b-a3b: {}
+  gufo:                                   # separate OpenAI-compatible server; start gufo/gufo-server.bat first
+    name: gufo local (Qwen4 1M)
+    base_url: http://127.0.0.1:8080/v1
+    model: Qwen4-35B-A3B
+    discover_models: false
+    context_length: 1048576               # Hermes' own catalog says 131072; the pinned value wins
+    models:
+      Qwen4-35B-A3B: {}

@@ -1,0 +1,50 @@
+
+=== [c1_velocidad] velocidad (cliente http://127.0.0.1:1234/v1)  2026-12-11 00:16:25
+   modelo qwen/qwen4-35b-a3b {'gpu_dedicada_gb': 3.96, 'gpu_compartida_gb': 3.58, 'proc_gpu_dedicada_gb': 4.66, 'proc_gpu_compartida_gb': 0.09, 'ram_libre_gb': 43.13}
+   speed 512 {'prompt_tokens': 583, 'pp_tps': 483.5, 'tg_tps': 50.13, 'ttft_s': 1.206, 'error': None}
+   speed 16384 {'prompt_tokens': 16605, 'pp_tps': 856.3, 'tg_tps': 41.2, 'ttft_s': 19.393, 'error': None}
+   speed 32768 {'prompt_tokens': 33521, 'pp_tps': 759.0, 'tg_tps': 42.94, 'ttft_s': 44.165, 'error': None}
+
+FIN c1_velocidad 2026-12-11 00:18:36
+
+=== [c2_aguja] aguja_125k (cliente http://127.0.0.1:1234/v1)  2026-12-11 00:18:38
+   modelo qwen/qwen4-35b-a3b {'gpu_dedicada_gb': 51.48, 'gpu_compartida_gb': 5.4, 'proc_gpu_dedicada_gb': 47.5, 'proc_gpu_compartida_gb': 5.05, 'ram_libre_gb': 16.46}
+   aguja 120000 {'prompt_tokens': 124726, 'aciertos': 1.0, 'pp_tps': 420.1, 'error': None}
+
+FIN c2_aguja 2026-12-11 00:23:40
+
+=== [c3_dificil] dificil_esfuerzo_bajo (cliente http://127.0.0.1:1234/v1)  2026-12-11 00:23:41
+   modelo qwen/qwen4-35b-a3b {'gpu_dedicada_gb': 48.86, 'gpu_compartida_gb': 5.63, 'proc_gpu_dedicada_gb': 44.68, 'proc_gpu_compartida_gb': 5.28, 'ram_libre_gb': 12.6}
+   h1_talud_infinito      1.00  40.73 s  2310 tok
+   h2_disponibilidad      1.00  6.25 s  378 tok
+   h3_mezcla              1.00  8.24 s  513 tok
+   h4_hoek_brown          1.00  13.37 s  813 tok
+   h5_combinatoria        1.00  6.24 s  361 tok
+   h6_calendario          1.00  7.01 s  422 tok
+   hc1_desurvey           0.50  47.97 s  2678 tok
+   hc2_composito          1.00  4.85 s  283 tok
+   hc3_calculadora        0.00  28.76 s  1835 tok
+   l1_max_rqd             1.00  122.05 s  3813 tok
+   l2_contar              1.00  99.68 s  6127 tok
+   l3_sumar               0.00  21.53 s  1137 tok
+   a1_tres_ciudades       1.00  5.37 s
+   a2_cadena              1.00  4.67 s
+   i1_restricciones       1.00  11.82 s  684 tok
+   h1_talud_infinito      1.00  118.91 s  6907 tok
+   h2_disponibilidad      1.00  5.81 s  363 tok
+   h3_mezcla              1.00  10.19 s  581 tok
+   h4_hoek_brown          1.00  11.71 s  739 tok
+   h5_combinatoria        1.00  7.2 s  424 tok
+   h6_calendario          0.00  6.98 s  431 tok
+   hc1_desurvey           0.50  132.06 s  7469 tok
+   hc2_composito          1.00  4.74 s  296 tok
+   hc3_calculadora        0.00  14.78 s  933 tok
+   l1_max_rqd             1.00  63.29 s  3527 tok
+   l2_contar              1.00  107.53 s  6772 tok
+   l3_sumar               0.00  38.58 s  2159 tok
+   a1_tres_ciudades       1.00  5.57 s
+   a2_cadena              1.00  3.94 s
+   i1_restricciones       1.00  10.61 s  598 tok
+   NOTA MEDIA 0.8
+
+FIN c3_dificil 2026-12-11 00:39:55

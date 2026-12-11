@@ -1,0 +1,72 @@
+bench\tareas_dificiles.py:61: SyntaxWarning: invalid escape sequence '\w'
+  if _re.search(r'(?<![\w.])(eval|exec)\s*\(', src): print("OK 0/8 (usa eval/exec)")
+
+=== [f8_q4_q8] qwen4_q4  2026-12-10 19:15:53
+   cargado en 14.8 s {'gpu_dedicada_gb': 30.62, 'gpu_compartida_gb': 3.58, 'proc_gpu_dedicada_gb': 26.75, 'proc_gpu_compartida_gb': 0.31, 'ram_libre_gb': 28.86}
+   h1_talud_infinito      1.00  180.65 s  11782 tok
+   h2_disponibilidad      1.00  8.46 s  573 tok
+   h3_mezcla              1.00  11.62 s  834 tok
+   h4_hoek_brown          1.00  12.01 s  867 tok
+   h5_combinatoria        1.00  10.01 s  672 tok
+   h6_calendario          1.00  9.68 s  717 tok
+   hc1_desurvey           0.00  190.72 s  12288 tok
+   hc2_composito          1.00  21.94 s  1528 tok
+   hc3_calculadora        1.00  31.45 s  2250 tok
+   l1_max_rqd             1.00  116.01 s  4518 tok
+   l2_contar              0.00  183.35 s  12288 tok
+   l3_sumar               0.00  177.83 s  12288 tok
+   a1_tres_ciudades       1.00  5.9 s
+   a2_cadena              1.00  5.96 s
+   i1_restricciones       1.00  8.97 s  596 tok
+   h1_talud_infinito      1.00  41.08 s  2780 tok
+   h2_disponibilidad      1.00  7.53 s  519 tok
+   h3_mezcla              1.00  16.22 s  1164 tok
+   h4_hoek_brown          1.00  13.09 s  937 tok
+   h5_combinatoria        1.00  10.88 s  700 tok
+   h6_calendario          1.00  10.78 s  773 tok
+   hc1_desurvey           0.50  54.89 s  3552 tok
+   hc2_composito          1.00  15.65 s  1057 tok
+   hc3_calculadora        0.00  64.6 s  4354 tok
+   l1_max_rqd             1.00  64.79 s  4395 tok
+   l2_contar              1.00  154.31 s  10212 tok
+   l3_sumar               1.00  160.84 s  10793 tok
+   a1_tres_ciudades       1.00  6.0 s
+   a2_cadena              0.50  6.19 s
+   i1_restricciones       1.00  12.05 s  794 tok
+   NOTA MEDIA 0.833
+
+=== [f8_q4_q8] qwen4_q8  2026-12-10 19:43:22
+   cargado en 35.2 s {'gpu_dedicada_gb': 47.34, 'gpu_compartida_gb': 3.58, 'proc_gpu_dedicada_gb': 43.61, 'proc_gpu_compartida_gb': 0.31, 'ram_libre_gb': 12.41}
+   h1_talud_infinito      0.00  248.22 s  12288 tok
+   h2_disponibilidad      1.00  10.26 s  545 tok
+   h3_mezcla              1.00  22.36 s  1287 tok
+   h4_hoek_brown          1.00  21.83 s  1176 tok
+   h5_combinatoria        1.00  13.09 s  701 tok
+   h6_calendario          1.00  12.99 s  720 tok
+   hc1_desurvey           0.25  58.88 s  2978 tok
+   hc2_composito          1.00  18.97 s  1026 tok
+   hc3_calculadora        1.00  57.18 s  3331 tok
+   l1_max_rqd             1.00  125.7 s  3877 tok
+   l2_contar              1.00  78.64 s  4188 tok
+   l3_sumar               0.00  232.04 s  12288 tok
+   a1_tres_ciudades       1.00  7.35 s
+   a2_cadena              1.00  7.43 s
+   i1_restricciones       1.00  12.83 s  696 tok
+   h1_talud_infinito      1.00  133.76 s  6711 tok
+   h2_disponibilidad      1.00  10.44 s  561 tok
+   h3_mezcla              1.00  17.58 s  998 tok
+   h4_hoek_brown          1.00  29.18 s  1595 tok
+   h5_combinatoria        1.00  10.87 s  549 tok
+   h6_calendario          1.00  16.46 s  908 tok
+   hc1_desurvey           0.25  187.47 s  9549 tok
+   hc2_composito          1.00  16.7 s  962 tok
+   hc3_calculadora        1.00  46.69 s  2701 tok
+   l1_max_rqd             1.00  72.57 s  4074 tok
+   l2_contar              1.00  157.57 s  9023 tok
+   l3_sumar               1.00  54.52 s  3135 tok
+   a1_tres_ciudades       1.00  5.63 s
+   a2_cadena              1.00  6.36 s
+   i1_restricciones       1.00  18.31 s  1024 tok
+   NOTA MEDIA 0.883
+
+FIN f8_q4_q8 2026-12-10 20:12:56

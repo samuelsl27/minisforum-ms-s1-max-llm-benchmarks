@@ -1,0 +1,36 @@
+
+=== [f9_q8_esfuerzo] qwen4_q8_esfuerzo_bajo  2026-12-10 20:13:19
+   cargado en 24.0 s {'gpu_dedicada_gb': 47.33, 'gpu_compartida_gb': 3.58, 'proc_gpu_dedicada_gb': 43.61, 'proc_gpu_compartida_gb': 0.31, 'ram_libre_gb': 13.3}
+   h1_talud_infinito      1.00  208.8 s  11474 tok
+   h2_disponibilidad      1.00  8.82 s  515 tok
+   h3_mezcla              1.00  13.78 s  835 tok
+   h4_hoek_brown          1.00  18.59 s  1067 tok
+   h5_combinatoria        1.00  10.82 s  655 tok
+   h6_calendario          1.00  12.26 s  741 tok
+   hc1_desurvey           0.25  145.56 s  7988 tok
+   hc2_composito          0.80  21.03 s  1167 tok
+   hc3_calculadora        0.00  47.75 s  2861 tok
+   l1_max_rqd             1.00  118.71 s  3693 tok
+   l2_contar              1.00  67.36 s  3838 tok
+   l3_sumar               1.00  50.97 s  2870 tok
+   a1_tres_ciudades       1.00  8.17 s
+   a2_cadena              1.00  6.89 s
+   i1_restricciones       1.00  8.8 s  488 tok
+   h1_talud_infinito      1.00  183.93 s  10171 tok
+   h2_disponibilidad      1.00  9.13 s  534 tok
+   h3_mezcla              1.00  14.38 s  855 tok
+   h4_hoek_brown          1.00  27.3 s  1606 tok
+   h5_combinatoria        1.00  10.41 s  582 tok
+   h6_calendario          1.00  11.46 s  672 tok
+   hc1_desurvey           0.00  233.49 s  12288 tok
+   hc2_composito          1.00  13.25 s  763 tok
+   hc3_calculadora        1.00  31.72 s  1853 tok
+   l1_max_rqd             1.00  76.41 s  4270 tok
+   l2_contar              1.00  68.99 s  3945 tok
+   l3_sumar               1.00  101.51 s  5727 tok
+   a1_tres_ciudades       1.00  6.07 s
+   a2_cadena              1.00  7.75 s
+   i1_restricciones       1.00  10.12 s  567 tok
+   NOTA MEDIA 0.902
+
+FIN f9_q8_esfuerzo 2026-12-10 20:40:04

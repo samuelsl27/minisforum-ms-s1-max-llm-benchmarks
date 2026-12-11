@@ -1,0 +1,7 @@
+gufo mtp, contexto 1048576, sesiones 4, http://127.0.0.1:8080/v1
+2026-12-11 00:40:25 [INFO] [gpu] event=queue_budget kind=llm observed=0 budget=8 expected_max=3 cap=2
+2026-12-11 00:40:25 [INFO] [loader] event=load_started kind=text artifact=C:\Gufo\modelos\Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf rss_mib=0 host_available_mib=0
+2026-12-11 00:40:35 [INFO] [loader] event=load_phase phase=sessions rss_mib=0 host_available_mib=0
+2026-12-11 00:40:35 [INFO] [loader] event=state_capacity hip_free_bytes=87107756032 dxgi_budget_bytes=118891233280 dxgi_usage_bytes=28510838784 host_available_bytes=45673807872 host_margin_bytes=5905580032 admission_free_bytes=87107756032 capacity_bytes=86845448192 per_request_bytes=24565440296 deferred_scratch_bytes=262307840
+Error loading model 'C:\Gufo\modelos\Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf': text runner request-state claim exceeds state capacity: 4 sessions at 1048576-token context need 24565440296 bytes (22.9 GiB) each, but only 86845448192 bytes (80.9 GiB) of device memory is available; at most 3 sessions fit at this context, reduce --sessions or --context
+2026-12-11 00:40:36 [ERROR] [loader] event=load_failed kind=text rss_mib=0 host_available_mib=0 gpu_device_free_mib=109926 gpu_device_total_mib=110230

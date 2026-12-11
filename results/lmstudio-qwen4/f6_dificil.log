@@ -1,0 +1,91 @@
+bench\tareas_dificiles.py:61: SyntaxWarning: invalid escape sequence '\w'
+  if _re.search(r'(?<![\w.])(eval|exec)\s*\(', src): print("OK 0/8 (usa eval/exec)")
+
+=== [f6_dificil] qwen4_q4  2026-12-10 17:47:05
+   cargado en 14.5 s {'gpu_dedicada_gb': 30.58, 'gpu_compartida_gb': 3.58, 'proc_gpu_dedicada_gb': 26.75, 'proc_gpu_compartida_gb': 0.31, 'ram_libre_gb': 28.49}
+   h1_talud_infinito      1.00  34.02 s  2377 tok
+   h2_disponibilidad      1.00  8.2 s  576 tok
+   h3_mezcla              1.00  10.41 s  789 tok
+   h4_hoek_brown          1.00  17.6 s  1262 tok
+   h5_combinatoria        1.00  8.7 s  587 tok
+   h6_calendario          1.00  10.76 s  782 tok
+   hc1_desurvey           0.00  198.41 s  12288 tok
+   hc2_composito          1.00  13.69 s  938 tok
+   hc3_calculadora        1.00  10.07 s  742 tok
+   l1_max_rqd             1.00  108.93 s  4046 tok
+   l2_contar              0.00  174.41 s  12288 tok
+   l3_sumar               0.00  91.85 s  6502 tok
+   a1_tres_ciudades       1.00  5.55 s
+   a2_cadena              0.50  7.23 s
+   i1_restricciones       1.00  11.21 s  753 tok
+   h1_talud_infinito      1.00  43.39 s  2982 tok
+   h2_disponibilidad      1.00  7.64 s  545 tok
+   h3_mezcla              1.00  10.76 s  789 tok
+   h4_hoek_brown          1.00  18.92 s  1379 tok
+   h5_combinatoria        1.00  9.05 s  655 tok
+   h6_calendario          1.00  9.52 s  694 tok
+   hc1_desurvey           0.50  16.62 s  1150 tok
+   hc2_composito          1.00  10.38 s  720 tok
+   hc3_calculadora        1.00  37.07 s  2689 tok
+   l1_max_rqd             1.00  58.87 s  4091 tok
+   l2_contar              0.00  59.16 s  3929 tok
+   l3_sumar               1.00  116.96 s  7878 tok
+   a1_tres_ciudades       1.00  4.99 s
+   a2_cadena              1.00  4.47 s
+   i1_restricciones       1.00  7.8 s  555 tok
+   NOTA MEDIA 0.833
+
+=== [f6_dificil] qwen4_q8  2026-12-10 18:06:24
+   cargado en 35.3 s {'gpu_dedicada_gb': 47.45, 'gpu_compartida_gb': 3.58, 'proc_gpu_dedicada_gb': 43.61, 'proc_gpu_compartida_gb': 0.31, 'ram_libre_gb': 13.67}
+   h1_talud_infinito      1.00  38.25 s  2045 tok
+   h2_disponibilidad      1.00  10.06 s  563 tok
+   h3_mezcla              1.00  21.52 s  1243 tok
+   h4_hoek_brown          1.00  20.81 s  1188 tok
+   h5_combinatoria        1.00  12.23 s  678 tok
+   h6_calendario          1.00  12.64 s  723 tok
+   hc1_desurvey           0.25  25.81 s  1433 tok
+   hc2_composito          1.00  17.28 s  989 tok
+   hc3_calculadora        1.00  29.88 s  1739 tok
+   l1_max_rqd             1.00  132.85 s  4403 tok
+   l2_contar              1.00  74.35 s  4067 tok
+   l3_sumar               1.00  79.58 s  4323 tok
+   a1_tres_ciudades       1.00  7.23 s
+   a2_cadena              1.00  7.63 s
+   i1_restricciones       1.00  11.71 s  653 tok
+   h1_talud_infinito      1.00  85.61 s  4465 tok
+   h2_disponibilidad      1.00  9.01 s  505 tok
+   h3_mezcla              1.00  19.19 s  1126 tok
+   h4_hoek_brown          1.00  36.89 s  2104 tok
+   h5_combinatoria        1.00  12.02 s  659 tok
+   h6_calendario          1.00  11.11 s  650 tok
+   hc1_desurvey           1.00  27.97 s  1623 tok
+   hc2_composito          1.00  15.29 s  851 tok
+   hc3_calculadora        1.00  43.51 s  2513 tok
+   l1_max_rqd             1.00  84.74 s  4709 tok
+   l2_contar              1.00  80.12 s  4420 tok
+   l3_sumar               1.00  66.57 s  3623 tok
+   a1_tres_ciudades       1.00  6.48 s
+   a2_cadena              1.00  6.75 s
+   i1_restricciones       1.00  11.63 s  617 tok
+   NOTA MEDIA 0.975
+
+=== [f6_dificil] qwen3.6_35b_a3b  2026-12-10 18:24:25
+   cargado en 22.3 s {'gpu_dedicada_gb': 28.39, 'gpu_compartida_gb': 3.58, 'proc_gpu_dedicada_gb': 24.56, 'proc_gpu_compartida_gb': 0.34, 'ram_libre_gb': 30.1}
+   h1_talud_infinito      0.00  181.05 s  12288 tok
+   h2_disponibilidad      1.00  61.27 s  4309 tok
+   h3_mezcla              1.00  73.88 s  5199 tok
+   h4_hoek_brown          1.00  47.72 s  3410 tok
+   h5_combinatoria        0.00  178.43 s  12288 tok
+   h6_calendario          0.00  178.56 s  12288 tok
+   hc1_desurvey           0.00  178.9 s  12288 tok
+   hc2_composito          1.00  58.41 s  4142 tok
+   hc3_calculadora        0.00  178.66 s  12288 tok
+   l1_max_rqd             0.00  259.03 s  11547 tok
+   l2_contar              0.00  239.51 s  12288 tok
+   l3_sumar               0.00  239.08 s  12288 tok
+   a1_tres_ciudades       1.00  12.1 s
+   a2_cadena              1.00  39.98 s
+   i1_restricciones       1.00  61.56 s  4363 tok
+   NOTA MEDIA 0.467
+
+=== [f6_dificil] qwen3.8_27b  2026-12-10 18:58:15

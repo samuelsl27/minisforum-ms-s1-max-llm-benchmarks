@@ -1,0 +1,38 @@
+bench\tareas_dificiles.py:61: SyntaxWarning: invalid escape sequence '\w'
+  if _re.search(r'(?<![\w.])(eval|exec)\s*\(', src): print("OK 0/8 (usa eval/exec)")
+
+=== [f7_esfuerzo] q4_esfuerzo_bajo  2026-12-10 18:58:37
+   cargado en 21.7 s {'gpu_dedicada_gb': 30.53, 'gpu_compartida_gb': 3.58, 'proc_gpu_dedicada_gb': 26.75, 'proc_gpu_compartida_gb': 0.31, 'ram_libre_gb': 29.06}
+   h1_talud_infinito      1.00  53.14 s  3561 tok
+   h2_disponibilidad      1.00  6.66 s  469 tok
+   h3_mezcla              1.00  7.15 s  546 tok
+   h4_hoek_brown          1.00  10.37 s  735 tok
+   h5_combinatoria        1.00  5.91 s  400 tok
+   h6_calendario          1.00  6.37 s  451 tok
+   hc1_desurvey           0.00  39.35 s  2580 tok
+   hc2_composito          1.00  4.79 s  338 tok
+   hc3_calculadora        1.00  31.0 s  2247 tok
+   l1_max_rqd             1.00  103.28 s  3512 tok
+   l2_contar              1.00  121.48 s  8074 tok
+   l3_sumar               1.00  23.05 s  1311 tok
+   a1_tres_ciudades       1.00  4.52 s
+   a2_cadena              1.00  3.98 s
+   i1_restricciones       1.00  6.19 s  377 tok
+   h1_talud_infinito      1.00  60.18 s  4072 tok
+   h2_disponibilidad      1.00  5.65 s  385 tok
+   h3_mezcla              1.00  7.36 s  529 tok
+   h4_hoek_brown          1.00  11.17 s  777 tok
+   h5_combinatoria        1.00  6.21 s  397 tok
+   h6_calendario          1.00  6.97 s  491 tok
+   hc1_desurvey           0.00  194.81 s  12288 tok
+   hc2_composito          1.00  5.63 s  360 tok
+   hc3_calculadora        1.00  18.84 s  1330 tok
+   l1_max_rqd             1.00  53.97 s  3603 tok
+   l2_contar              1.00  104.91 s  6942 tok
+   l3_sumar               1.00  77.3 s  4843 tok
+   a1_tres_ciudades       1.00  4.33 s
+   a2_cadena              1.00  4.19 s
+   i1_restricciones       1.00  6.25 s  420 tok
+   NOTA MEDIA 0.933
+
+FIN f7_esfuerzo 2026-12-10 19:15:52

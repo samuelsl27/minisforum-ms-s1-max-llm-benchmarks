@@ -1,0 +1,68 @@
+
+=== [f3_contexto] q4_128k  2026-12-10 14:51:59
+   cargado en 14.1 s {'gpu_dedicada_gb': 33.45, 'gpu_compartida_gb': 4.47, 'proc_gpu_dedicada_gb': 29.68, 'proc_gpu_compartida_gb': 0.45, 'ram_libre_gb': 23.92}
+   speed 512 {'prompt_tokens': 581, 'pp_tps': 993.2, 'tg_tps': 62.47, 'ttft_s': 0.585, 'error': None}
+   speed 16384 {'prompt_tokens': 16604, 'pp_tps': 1055.2, 'tg_tps': 56.78, 'ttft_s': 15.735, 'error': None}
+   aguja 120000 {'prompt_tokens': 124726, 'aciertos': 1.0, 'pp_tps': 459.6, 'error': None}
+
+=== [f3_contexto] q4_128k_rocm  2026-12-10 14:57:28
+   cargado en 14.4 s {'gpu_dedicada_gb': 33.31, 'gpu_compartida_gb': 4.47, 'proc_gpu_dedicada_gb': 29.69, 'proc_gpu_compartida_gb': 0.53, 'ram_libre_gb': 24.37}
+   speed 512 {'prompt_tokens': 581, 'pp_tps': 984.7, 'tg_tps': 55.78, 'ttft_s': 0.59, 'error': None}
+   speed 16384 {'prompt_tokens': 16604, 'pp_tps': 911.0, 'tg_tps': 47.44, 'ttft_s': 18.226, 'error': None}
+   aguja 120000 {'prompt_tokens': 124726, 'aciertos': 1.0, 'pp_tps': 390.1, 'error': None}
+
+=== [f3_contexto] q4_256k  2026-12-10 15:03:49
+   cargado en 14.9 s {'gpu_dedicada_gb': 39.15, 'gpu_compartida_gb': 4.47, 'proc_gpu_dedicada_gb': 35.53, 'proc_gpu_compartida_gb': 0.72, 'ram_libre_gb': 24.12}
+   speed 512 {'prompt_tokens': 581, 'pp_tps': 979.8, 'tg_tps': 60.17, 'ttft_s': 0.593, 'error': None}
+   speed 16384 {'prompt_tokens': 16605, 'pp_tps': 1051.8, 'tg_tps': 59.71, 'ttft_s': 15.787, 'error': None}
+   aguja 250000 {'prompt_tokens': 260303, 'aciertos': 1.0, 'pp_tps': 283.3, 'error': None}
+
+=== [f3_contexto] q4_256k_kvq8  2026-12-10 15:20:09
+   cargado en 14.6 s {'gpu_dedicada_gb': 36.1, 'gpu_compartida_gb': 4.47, 'proc_gpu_dedicada_gb': 32.44, 'proc_gpu_compartida_gb': 0.72, 'ram_libre_gb': 24.92}
+   speed 512 {'prompt_tokens': 582, 'pp_tps': 954.1, 'tg_tps': 60.41, 'ttft_s': 0.61, 'error': None}
+   speed 16384 {'prompt_tokens': 16604, 'pp_tps': 1047.2, 'tg_tps': 58.38, 'ttft_s': 15.855, 'error': None}
+   aguja 250000 {'prompt_tokens': 260303, 'aciertos': 1.0, 'pp_tps': 282.9, 'error': None}
+
+=== [f3_contexto] q4_512k  2026-12-10 15:36:29
+   cargado en 16.9 s {'gpu_dedicada_gb': 50.8, 'gpu_compartida_gb': 4.47, 'proc_gpu_dedicada_gb': 47.13, 'proc_gpu_compartida_gb': 1.26, 'ram_libre_gb': 24.11}
+   speed 512 {'prompt_tokens': 583, 'pp_tps': 989.8, 'tg_tps': 53.78, 'ttft_s': 0.589, 'error': None}
+   speed 16384 {'prompt_tokens': 16604, 'pp_tps': 1052.6, 'tg_tps': 53.77, 'ttft_s': 15.774, 'error': None}
+
+=== [f3_contexto] q4_1m  2026-12-10 15:37:29
+   cargado en 19.6 s {'gpu_dedicada_gb': 58.56, 'gpu_compartida_gb': 7.23, 'proc_gpu_dedicada_gb': 54.94, 'proc_gpu_compartida_gb': 6.88, 'ram_libre_gb': 18.64}
+   speed 512 {'prompt_tokens': 584, 'pp_tps': 986.5, 'tg_tps': 61.83, 'ttft_s': 0.592, 'error': None}
+   speed 16384 {'prompt_tokens': 16603, 'pp_tps': 1044.4, 'tg_tps': 52.13, 'ttft_s': 15.897, 'error': None}
+
+=== [f3_contexto] q4_1m_kvq8  2026-12-10 15:38:32
+   cargado en 17.2 s {'gpu_dedicada_gb': 46.05, 'gpu_compartida_gb': 6.22, 'proc_gpu_dedicada_gb': 42.4, 'proc_gpu_compartida_gb': 5.88, 'ram_libre_gb': 19.62}
+   speed 512 {'prompt_tokens': 582, 'pp_tps': 966.8, 'tg_tps': 60.56, 'ttft_s': 0.602, 'error': None}
+   speed 16384 {'prompt_tokens': 16604, 'pp_tps': 1036.6, 'tg_tps': 50.57, 'ttft_s': 16.018, 'error': None}
+
+=== [f3_contexto] q8_128k  2026-12-10 15:39:32
+   cargado en 36.0 s {'gpu_dedicada_gb': 50.15, 'gpu_compartida_gb': 4.47, 'proc_gpu_dedicada_gb': 46.54, 'proc_gpu_compartida_gb': 0.45, 'ram_libre_gb': 10.19}
+   speed 512 {'prompt_tokens': 582, 'pp_tps': 574.0, 'tg_tps': 52.19, 'ttft_s': 1.014, 'error': None}
+   speed 16384 {'prompt_tokens': 16604, 'pp_tps': 967.8, 'tg_tps': 49.76, 'ttft_s': 17.157, 'error': None}
+   aguja 120000 {'prompt_tokens': 124726, 'aciertos': 1.0, 'pp_tps': 452.4, 'error': None}
+
+=== [f3_contexto] q8_256k  2026-12-10 15:45:34
+   cargado en 22.9 s {'gpu_dedicada_gb': 56.01, 'gpu_compartida_gb': 4.47, 'proc_gpu_dedicada_gb': 52.39, 'proc_gpu_compartida_gb': 0.72, 'ram_libre_gb': 9.88}
+   speed 512 {'prompt_tokens': 583, 'pp_tps': 879.3, 'tg_tps': 47.72, 'ttft_s': 0.663, 'error': None}
+   speed 16384 {'prompt_tokens': 16605, 'pp_tps': 1002.4, 'tg_tps': 47.82, 'ttft_s': 16.566, 'error': None}
+   aguja 250000 {'prompt_tokens': 260303, 'aciertos': 1.0, 'pp_tps': 279.8, 'error': None}
+
+=== [f3_contexto] q8_512k  2026-12-10 16:02:19
+   cargado en 24.9 s {'gpu_dedicada_gb': 67.68, 'gpu_compartida_gb': 4.47, 'proc_gpu_dedicada_gb': 63.99, 'proc_gpu_compartida_gb': 1.26, 'ram_libre_gb': 9.61}
+   speed 512 {'prompt_tokens': 582, 'pp_tps': 923.8, 'tg_tps': 45.29, 'ttft_s': 0.63, 'error': None}
+   speed 16384 {'prompt_tokens': 16603, 'pp_tps': 986.4, 'tg_tps': 51.5, 'ttft_s': 16.832, 'error': None}
+
+=== [f3_contexto] q8_1m  2026-12-10 16:03:30
+   cargado en 43.3 s {'gpu_dedicada_gb': 67.85, 'gpu_compartida_gb': 14.74, 'proc_gpu_dedicada_gb': 64.29, 'proc_gpu_compartida_gb': 14.4, 'ram_libre_gb': 1.34}
+   speed 512 {'prompt_tokens': 582, 'pp_tps': 732.1, 'tg_tps': 46.15, 'ttft_s': 0.795, 'error': None}
+   speed 16384 {'prompt_tokens': 16605, 'pp_tps': 845.4, 'tg_tps': 42.3, 'ttft_s': 19.641, 'error': None}
+
+=== [f3_contexto] q8_1m_kvq8  2026-12-10 16:05:07
+   cargado en 31.0 s {'gpu_dedicada_gb': 62.85, 'gpu_compartida_gb': 6.22, 'proc_gpu_dedicada_gb': 59.27, 'proc_gpu_compartida_gb': 5.88, 'ram_libre_gb': 7.91}
+   speed 512 {'prompt_tokens': 582, 'pp_tps': 836.2, 'tg_tps': 47.92, 'ttft_s': 0.696, 'error': None}
+   speed 16384 {'prompt_tokens': 16604, 'pp_tps': 985.3, 'tg_tps': 43.93, 'ttft_s': 16.851, 'error': None}
+
+FIN f3_contexto 2026-12-10 16:06:27
