@@ -74,6 +74,28 @@ The reference solutions of the three hard code tasks were run through the same t
 
 Each phase appends one JSON line per configuration to `<phase>.jsonl`, with the full load settings, memory, every speed and needle measurement and every task result (including the generated code). The `.log` files are the console output.
 
+## Agent tasks
+
+Campaign of 2026-12-11, gufo (MTP, 1M, 1 session) vs LM Studio (Q4_K_M, 1M, KV q8_0, MTP 2). Official sampling, effort `low`, one run per engine and level.
+
+**Level 1** (`bench/tareas_agente.py`, 25 tasks):
+- `bench/agente.py` is a small agent loop over `/v1/chat/completions`, identical for both engines: only the URL and the model name change. It connects the real MCP servers of QGIS, BricsCAD, VectorCraft and Word over stdio.
+- A guard blocks tools that run arbitrary code and any path outside the test folder. Blocked calls are logged (1 in the 50 task runs).
+- Web pages and laws are a fixed local copy, downloaded once with their date and SHA-256, so both engines read the same text. Three extra pages are **invented fixtures** (two outdated articles and a page with hidden instructions).
+- Every program or folder is reset to a known state before each task.
+
+**Level 2** (`bench/nivel2_encargos.py`, 8 assignments): each prompt is run with the Hermes Agent CLI (`hermes chat --query-file ... --reasoning low`), with its own system prompt, tools, MCP servers and live web search, and a limit of 70 iterations. Each assignment has at least one trap and 3 to 13 automatic checks.
+
+**Checks of the checks**: for all 25 tasks and 8 assignments, a reference solution scores 1.0 and an empty answer 0. Some checks were still wrong on real answers (for example, they rejected thousands separated by spaces). They were fixed, validated again and the affected answers were rescored. That is why some `.log` and `resumen.jsonl` scores are lower than the final ones.
+
+**Blind judge**: `bench/juez.py` shuffles the answers, hides engine and path names, and writes one package per task. A Claude subagent marks each answer from 0 to 10 with the rubric of the task, without access to the key. The final score is a weighted mean of both marks (the automatic part usually weighs 60 %).
+
+**Discarded run**: the first LM Studio level-2 run was thrown away. Hermes agents that had been cut by a timeout were still alive in its gateway and competed for the model. After that, runs were never cut by time.
+
+## Loop replay
+
+`bench/bucle.py` rebuilds one request from a Hermes session export (system prompt, tools, messages and earlier reasoning) and sends it N times. The rebuilt prompts match what the servers counted: 12,912 tokens for call 2, exactly the same, and 160,332 vs 160,345 for call 16. Answers are cut by a copy of Hermes' own repetition detector or at 45,000 tokens. gufo ran 4 replays in parallel, LM Studio 1 (call 17) or 3 (call 2), so **times are not comparable between engines**. For the answer that was cut by the loop detector, the token count is an estimate from its length.
+
 ## Fairness notes
 
 - gufo and LM Studio use different 4-bit files of the same model (Unsloth UD-Q4_K_XL, 36.2 GB, vs lmstudio-community Q4_K_M, 36.1 GB).

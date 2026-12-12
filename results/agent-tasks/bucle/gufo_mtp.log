@@ -1,0 +1,37 @@
+[09:11:05] gufo_mtp_base hasta=33 n=4 extra={} sin_razonamiento=False
+    {'i': 1, 'fin': 'tool_calls', 'razon_chars': 59754, 'contenido_chars': 293, 'herramientas': ['write_file'], 'prompt_tokens': 202551, 'tokens_salida': 19004, 'ttft_s': 0.4, 's': 522.3}
+    {'i': 0, 'fin': 'tool_calls', 'razon_chars': 65954, 'contenido_chars': 297, 'herramientas': ['patch'], 'prompt_tokens': 202551, 'tokens_salida': 18398, 'ttft_s': 0.6, 's': 571.3}
+    {'i': 2, 'fin': 'tool_calls', 'razon_chars': 78995, 'contenido_chars': 227, 'herramientas': ['write_file'], 'prompt_tokens': 202551, 'tokens_salida': 21253, 'ttft_s': 0.7, 's': 624.3}
+    {'i': 3, 'fin': 'tool_calls', 'razon_chars': 88216, 'contenido_chars': 474, 'herramientas': ['write_file'], 'prompt_tokens': 202551, 'tokens_salida': 26127, 'ttft_s': 0.3, 's': 672.8}
+FIN gufo_mtp_base 09:22:18
+[09:22:19] gufo_mtp_tope8k hasta=33 n=4 extra={"reasoning_budget_tokens": 8192} sin_razonamiento=False
+    {'i': 2, 'fin': 'tool_calls', 'razon_chars': 31665, 'contenido_chars': 381, 'herramientas': ['write_file'], 'prompt_tokens': 202551, 'tokens_salida': 9996, 'ttft_s': 0.3, 's': 306.7}
+    {'i': 1, 'fin': 'tool_calls', 'razon_chars': 29288, 'contenido_chars': 0, 'herramientas': ['write_file'], 'prompt_tokens': 202551, 'tokens_salida': 11226, 'ttft_s': 0.4, 's': 311.4}
+    {'i': 3, 'fin': 'tool_calls', 'razon_chars': 32262, 'contenido_chars': 1083, 'herramientas': ['write_file'], 'prompt_tokens': 202551, 'tokens_salida': 9946, 'ttft_s': 0.5, 's': 321.1}
+    {'i': 0, 'fin': 'tool_calls', 'razon_chars': 30836, 'contenido_chars': 554, 'herramientas': ['write_file'], 'prompt_tokens': 202551, 'tokens_salida': 12263, 'ttft_s': 0.6, 's': 329.6}
+FIN gufo_mtp_tope8k 09:27:48
+[09:27:49] gufo_mtp_sin_razon_previo hasta=33 n=4 extra={} sin_razonamiento=True
+    {'i': 0, 'fin': 'tool_calls', 'razon_chars': 0, 'contenido_chars': 185, 'herramientas': ['web_search'], 'prompt_tokens': 26801, 'tokens_salida': 90, 'ttft_s': 0.1, 's': 8.4}
+    {'i': 2, 'fin': 'tool_calls', 'razon_chars': 0, 'contenido_chars': 284, 'herramientas': ['write_file'], 'prompt_tokens': 26801, 'tokens_salida': 1922, 'ttft_s': 5.0, 's': 38.4}
+    {'i': 3, 'fin': 'tool_calls', 'razon_chars': 0, 'contenido_chars': 488, 'herramientas': ['write_file'], 'prompt_tokens': 26801, 'tokens_salida': 3198, 'ttft_s': 5.0, 's': 51.4}
+    {'i': 1, 'fin': 'tool_calls', 'razon_chars': 15520, 'contenido_chars': 207, 'herramientas': ['write_file'], 'prompt_tokens': 26801, 'tokens_salida': 6384, 'ttft_s': 5.0, 's': 101.5}
+FIN gufo_mtp_sin_razon_previo 09:29:31
+[09:29:31] gufo_mtp_presencia1 hasta=33 n=4 extra={"presence_penalty": 1.0} sin_razonamiento=False
+    {'i': 0, 'fin': 'tool_calls', 'razon_chars': 64085, 'contenido_chars': 311, 'herramientas': ['write_file'], 'prompt_tokens': 202551, 'tokens_salida': 18036, 'ttft_s': 0.3, 's': 552.7}
+    {'i': 3, 'fin': 'tool_calls', 'razon_chars': 64371, 'contenido_chars': 542, 'herramientas': ['write_file'], 'prompt_tokens': 202551, 'tokens_salida': 18380, 'ttft_s': 0.6, 's': 564.4}
+    {'i': 2, 'fin': 'tool_calls', 'razon_chars': 73834, 'contenido_chars': 472, 'herramientas': ['write_file'], 'prompt_tokens': 202551, 'tokens_salida': 20502, 'ttft_s': 0.5, 's': 571.1}
+    {'i': 1, 'fin': 'tool_calls', 'razon_chars': 73061, 'contenido_chars': 349, 'herramientas': ['write_file'], 'prompt_tokens': 202551, 'tokens_salida': 21018, 'ttft_s': 0.4, 's': 577.5}
+FIN gufo_mtp_presencia1 09:39:09
+[09:39:10] gufo_mtp_base hasta=3 n=4 extra={} sin_razonamiento=False
+    {'i': 3, 'fin': 'tool_calls', 'razon_chars': 32525, 'contenido_chars': 0, 'herramientas': ['terminal'], 'prompt_tokens': 12912, 'tokens_salida': 10065, 'ttft_s': 0.1, 's': 291.3}
+    {'i': 0, 'fin': 'tool_calls', 'razon_chars': 107279, 'contenido_chars': 0, 'herramientas': ['web_search', 'terminal'], 'prompt_tokens': 12912, 'tokens_salida': 34290, 'ttft_s': 0.1, 's': 885.5}
+    {'i': 1, 'fin': 'tool_calls', 'razon_chars': 119668, 'contenido_chars': 0, 'herramientas': ['execute_code', 'web_search'], 'prompt_tokens': 12912, 'tokens_salida': 38620, 'ttft_s': 0.2, 's': 902.9}
+    {'i': 2, 'fin': 'length', 'razon_chars': 141312, 'contenido_chars': 0, 'herramientas': [], 'prompt_tokens': 12912, 'tokens_salida': 45000, 'ttft_s': 0.1, 's': 1052.1}
+FIN gufo_mtp_base 09:56:42
+[09:56:43] gufo_mtp_tope8k hasta=3 n=4 extra={"reasoning_budget_tokens": 8192} sin_razonamiento=False
+    {'i': 0, 'fin': 'tool_calls', 'razon_chars': 23872, 'contenido_chars': 0, 'herramientas': ['execute_code'], 'prompt_tokens': 12912, 'tokens_salida': 9199, 'ttft_s': 0.2, 's': 236.0}
+    {'i': 2, 'fin': 'tool_calls', 'razon_chars': 28853, 'contenido_chars': 0, 'herramientas': ['execute_code'], 'prompt_tokens': 12912, 'tokens_salida': 8407, 'ttft_s': 0.1, 's': 245.5}
+    {'i': 1, 'fin': 'tool_calls', 'razon_chars': 27534, 'contenido_chars': 0, 'herramientas': ['terminal'], 'prompt_tokens': 12912, 'tokens_salida': 8260, 'ttft_s': 0.1, 's': 247.0}
+    {'i': 3, 'fin': 'tool_calls', 'razon_chars': 27900, 'contenido_chars': 0, 'herramientas': ['execute_code'], 'prompt_tokens': 12912, 'tokens_salida': 9503, 'ttft_s': 0.1, 's': 255.2}
+FIN gufo_mtp_tope8k 10:00:58
+FIN_LOTE_GUFO_MTP

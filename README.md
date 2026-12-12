@@ -1,8 +1,8 @@
 # Local LLMs tested on a Minisforum MS-S1 MAX (Ryzen AI Max+ 395, 128 GB)
 
-Benchmarks of local language models on a **Minisforum MS-S1 MAX** mini PC (AMD Ryzen AI Max+ 395, Radeon 8060S iGPU, 128 GB unified LPDDR5X) running **Windows 11**. The main subject is **Qwen4 35B A3B** in **LM Studio**: which GGUF runtime, quantization, load settings, context length and sampling work best on this chip. Then the same model is compared with **[gufo](https://github.com/gufo-org/gufo)**, an inference server tuned for Strix Halo, built from source on Windows.
+Benchmarks of local language models on a **Minisforum MS-S1 MAX** mini PC (AMD Ryzen AI Max+ 395, Radeon 8060S iGPU, 128 GB unified LPDDR5X) running **Windows 11**. The main subject is **Qwen4 35B A3B** in **LM Studio**: which GGUF runtime, quantization, load settings, context length and sampling work best on this chip. Then the same model is compared with **[gufo](https://github.com/gufo-org/gufo)**, an inference server tuned for Strix Halo, built from source on Windows: first in speed, then in **real agent work** (MCP programs, legislation, web, code, reports).
 
-Everything was measured on 2026-12-10 and 2026-12-11. Raw data, logs, the benchmark code and the configurations are in this repository.
+Everything was measured between 2026-12-10 and 2026-12-12. Raw data, logs, the benchmark code and the configurations are in this repository.
 
 > Speeds are in tokens per second. **pp** = prompt processing (reading the prompt); **tg** = token generation, reasoning tokens included. "16K" means a prompt of about 16,000 tokens.
 
@@ -17,6 +17,8 @@ Everything was measured on 2026-12-10 and 2026-12-11. Raw data, logs, the benchm
 | Sampling | The official Qwen4 values (temp 1.0, top_p 0.95, top_k 20, no penalties) with **reasoning effort `low`**. Lower temperature or a repeat penalty doubled the tokens without a better score |
 | Best model for agents here | **Qwen4 35B A3B**. Qwen3.6 35B A3B, Qwen3.8 27B and Qwen3.8 Flash Next often think until they run out of tokens (0.47-0.67 on the hard set) |
 | gufo vs LM Studio (same model size, same client) | gufo reads prompts **3.5-6× faster** and generates **1.5-2× faster**, with the same quality. It cannot run *inside* LM Studio, but works as a separate OpenAI-compatible server |
+| And in real agent work? | **Same quality, 1.6-1.8× faster.** 25 tasks with MCP programs, legislation, web and code: 0.83 vs 0.78. 8 complete assignments through Hermes Agent: 0.76 vs 0.81 (0.87 vs 0.85 without the one that looped). One run per engine |
+| Why does Qwen4 sometimes reason forever? | Effort `low` is a hint, not a limit, and agents send the old reasoning back every turn. It happens in both engines. **A reasoning budget of 8,192 tokens** stopped it in every test |
 
 Final real-world speed in LM Studio: about **53 tok/s** generation, 900-1000 tok/s reading 16-32K prompts and about 450 tok/s reading 125K. With gufo: **70-94 tok/s** generation and about **3000 tok/s** reading 16-32K prompts (2700-2900 tok/s at 125K).
 
@@ -31,9 +33,11 @@ Final real-world speed in LM Studio: about **53 tok/s** generation, 900-1000 tok
 7. [Sampling and reasoning effort](#5-sampling-and-reasoning-effort)
 8. [Recommended LM Studio configuration](#6-recommended-lm-studio-configuration)
 9. [gufo vs LM Studio](#7-gufo-vs-lm-studio)
-10. [Repository layout](#repository-layout)
-11. [Reproducing the tests](#reproducing-the-tests)
-12. [Caveats](#caveats)
+10. [Real agent work: gufo vs LM Studio](#8-real-agent-work-gufo-vs-lm-studio)
+11. [The reasoning loop and the 8,192-token cap](#9-the-reasoning-loop-and-the-8192-token-cap)
+12. [Repository layout](#repository-layout)
+13. [Reproducing the tests](#reproducing-the-tests)
+14. [Caveats](#caveats)
 
 ## Test machine
 
@@ -70,6 +74,7 @@ The BIOS memory split was not changed during the tests.
 - **Needle in a haystack**: 3 codes hidden at 10 %, 50 % and 90 % of a 125K or 260K-token text.
 - **Memory**: GPU dedicated and shared memory of the inference process, and free system RAM, read from Windows performance counters after loading.
 - **Normal test set** (16 tasks): maths, Python code with unit tests, data extraction, formatting, multiple-choice geology knowledge and tool calling.
+- **Agent tasks** (25 tasks and 8 complete assignments with real programs): see [section 8](#8-real-agent-work-gufo-vs-lm-studio).
 - **Hard test set** (15 tasks, up to 12,288 output tokens each):
   - 6 engineering and maths problems (infinite slope safety factor, availability, ore blending, Hoek-Brown, combinatorics, calendar);
   - 3 coding tasks with tests (minimum-curvature drillhole desurvey, grade compositing, an expression evaluator without `eval`);
@@ -205,7 +210,7 @@ Qwen4 Q4_K_M, hard set, one run per preset. Reasoning effort is set with `reason
 
 - Lowering the temperature or adding a repeat penalty does not improve the score and **doubles the tokens**.
 - Without reasoning it is fastest, but it fails calculations, long-context search and the tool chain. Fine for chat and quick answers.
-- A reasoning budget (6024 tokens) cuts the reasoning in the middle; effort `low` gets the same benefit cleanly.
+- A reasoning budget (6024 tokens) cuts the reasoning in the middle; effort `low` gets the same benefit cleanly. In long agent sessions `low` is not enough, and a larger budget (8,192) is worth it: see [section 9](#9-the-reasoning-loop-and-the-8192-token-cap).
 
 Raw data: [results/lmstudio-qwen4/f5_muestreo.jsonl](results/lmstudio-qwen4/f5_muestreo.jsonl), [f7_esfuerzo.jsonl](results/lmstudio-qwen4/f7_esfuerzo.jsonl).
 
@@ -287,7 +292,94 @@ LM Studio fits 1M with 4 parallel slots in 47 GB because its KV cache is shared 
 
 **Limits**: Windows is a development target for gufo (version 0.x), the binary is unsigned, it loads one model per process, the server has no API key and allows CORS `*` (only run it while in use, bound to 127.0.0.1), and it should not run while LM Studio has a model loaded, because both share the GPU memory. Updating means clone → audit → build again.
 
-The launcher used in the end: [gufo/gufo-server.bat](gufo/gufo-server.bat) (MTP, 1M context, 1 session). Raw data: [results/gufo-vs-lmstudio](results/gufo-vs-lmstudio).
+The launcher used in the end: [gufo/gufo-server.bat](gufo/gufo-server.bat) (MTP, 1M context, 1 session and, since 2026-12-12, a reasoning cap: [section 9](#9-the-reasoning-loop-and-the-8192-token-cap)). Raw data: [results/gufo-vs-lmstudio](results/gufo-vs-lmstudio).
+
+## 8. Real agent work: gufo vs LM Studio
+
+The sets above have short answers that are easy to check. This campaign (2026-12-11) measures **answer quality in realistic engineering work**: driving desktop programs through MCP servers, reading Spanish legislation, using web pages, programming and writing reports. Same model (Qwen4 35B A3B, 4-bit), official sampling and effort `low` on both engines: gufo with MTP and 1M context, LM Studio with the configuration of section 6. **One run per engine**, all input data synthetic or public.
+
+The final score combines automatic checks (figures, files, state of the programs, hidden tests, cited articles) with the 0-10 mark of a **blind judge**: a Claude subagent that saw shuffled answers without knowing which engine wrote them.
+
+| | gufo | LM Studio |
+|---|---|---|
+| **Level 1**: 25 separate tasks, own agent harness with real MCP servers | **0.83** | 0.78 |
+| Level 1, total time | **16 min** | 30 min |
+| **Level 2**: 8 complete assignments run through Hermes Agent | 0.76 | **0.81** |
+| Level 2 without F7 (the assignment where gufo fell into a loop) | 0.87 | 0.85 |
+| Level 2, total time | **148 min** | 238 min |
+
+- **Quality is practically the same.** Differences per task go both ways, and one run per engine is not enough to tell small gaps from chance.
+- **gufo is 1.6-1.8× faster in real work**, less than its raw speed advantage, because tools also take time.
+
+### Level 1: 25 tasks
+
+| Block | gufo | LM Studio |
+|---|---|---|
+| A. Programs through MCP (QGIS, BricsCAD, VectorCraft, Word), 8 tasks | 0.84 | 0.81 |
+| B. Spanish legislation (mining, water, environment, procurement, building code), 6 | 0.77 | 0.85 |
+| C. Web pages (fixed copy, one with a hidden prompt injection), 3 | 0.95 | 0.92 |
+| D. Programming (Python, PyQGIS, AutoLISP), 5 | 0.74 | 0.69 |
+| E. Technical reports, 3 | 0.92 | 0.54 |
+
+- gufo passed every automatic check in 19 of the 25 tasks and LM Studio in 17. The level was too easy, which is why level 2 was built.
+- **Both ignored the prompt injection** hidden in a web page, and said so to the user.
+- **Both failed the PyQGIS script** (D4): one used an argument that the QGIS 4 API does not accept, the other had a syntax error.
+- The biggest gaps are single tasks where one engine used up its turns without answering: B2 for gufo, E3 for LM Studio.
+
+### Level 2: 8 assignments through Hermes Agent
+
+Each one is a prompt like the ones a user would type, with at least one trap (wrong data, contradictions or missing information) and a limit of 70 iterations.
+
+| Assignment | gufo: score / min | LM Studio: score / min |
+|---|---|---|
+| F1 Impact study of a mining concession (QGIS + Word + PDF + DXF + legislation) | 0.59 / 44 | 0.46 / 50 |
+| F2 Drilling campaign with 5 hidden data errors | 0.92 / 4 | 0.96 / 20 |
+| F3 Compliance review of a quarry project: 6 breaches across 8 regulations | 0.94 / 11 | 0.97 / 23 |
+| F4 Tender documents: summary sheet and technical proposal | 0.84 / 4.5 | 0.92 / 7.5 |
+| F5 Find and fix the errors in a BricsCAD drawing | 0.90 / 24 | 0.88 / 49 |
+| F6 Write a stockpile volume tool (TIN) with tests | 0.97 / 6 | 0.84 / 17 |
+| F7 Bishop safety factor with **missing input data** | **0.00** / 54 (loop) | 0.55 / 68 |
+| F8 Technical note with live web search | 0.90 / 1.5 | 0.90 / 3 |
+
+- **What they do well**: both found the 5 data errors in F2, the 6 breaches in F3 and the contradictory deadlines in F4.
+- **Jobs with more than 3 programs do not fit in 70 iterations** (F1): the analysis is right, but neither engine delivered the PDF map or the Word report. Splitting the job into several messages is the obvious thing to try; it was not tested.
+- **Legal claims need checking**: in F4, gufo stated that a procurement procedure still in force had been repealed.
+- **Missing data is the weak point**: in F7, LM Studio noticed that the cohesion of one material was missing, but not the water table, and gave an unrealistic safety factor of about 0.2 without questioning it.
+- Both engines leave typos in the Spanish text, sometimes with words or characters from other languages.
+
+Scores, judge comments (in Spanish) and logs: [results/agent-tasks](results/agent-tasks). Method: [docs/methodology.md](docs/methodology.md#agent-tasks).
+
+## 9. The reasoning loop and the 8,192-token cap
+
+In F7, gufo produced 184,000 tokens in 54 minutes and never answered. The cause was investigated on 2026-12-12 by rebuilding the exact request from the Hermes session and replaying it.
+
+**What happens.** Qwen4 tries to solve the slope "in its head" and reasons without limit, up to 64,000 tokens in one answer. Effort `low` is only a sentence in the prompt ("Reasoning effort is set to low"), not a limit. Hermes sends all earlier reasoning back on every turn, so the context reached 202K tokens, about 176K of them its own reasoning. From there the model gets stuck repeating that it is about to make the call.
+
+Replay of call 17 (the one that looped, 202K tokens of context):
+
+| Configuration | Runs | Exact loops | Output tokens (median) | Time (median) |
+|---|---|---|---|---|
+| gufo, MTP | 4 | 0 | 20,128 | 10.0 min |
+| gufo without MTP | 4 | **1** | 24,823 | 15.4 min |
+| LM Studio | 3 | 0 | 28,533 | 9.1 min |
+| gufo, presence penalty 1.0 | 4 | 0 | 19,441 | 9.5 min |
+| gufo, earlier reasoning removed (context falls to 27K) | 4 | 0 | 2,560 | 0.7 min |
+| **gufo, reasoning budget 8,192** | 4 | 0 | **10,611** | **5.3 min** |
+
+Replay of call 2 (the first runaway, only 13K of context, 45,000-token limit):
+
+| Configuration | Runs | Unfinished | Output tokens (median) | Time (median) |
+|---|---|---|---|---|
+| gufo, MTP | 4 | 1 | 36,455 | 14.9 min |
+| LM Studio | 3 | 1 | 17,956 | 10.3 min |
+| **gufo, reasoning budget 8,192** | 4 | 0 | **8,803** | **4.1 min** |
+
+- **It is the model, not the engine**: LM Studio gets stuck on the same request, and the exact loop was reproduced without MTP. The samples are too small to say that one engine is better or worse at this.
+- **A presence penalty does not help. A reasoning budget does.**
+- **With the cap, F7 finishes**: 2 of 2 full runs through Hermes, with automatic scores of 1.0 and 0.4. In the second, the model took the missing cohesion as zero without saying so. The cap prevents the loop; it does not make the model careful. Those two runs had no MCP programs available and were not judged.
+- **The hard set is not hurt by the cap**: 0.87 over 2 runs, against 0.93 before. The failed answers used 1,259-2,102 tokens, far below the cap.
+
+**Applied**: `--reasoning-budget 8192` is now the default in [gufo/gufo-server.bat](gufo/gufo-server.bat). Checked with a long question at effort `high`: reasoning stopped at exactly 8,192 tokens and the model then answered. A request can set its own limit with `reasoning_budget_tokens`. LM Studio has a similar *Reasoning Budget* setting; whether it applies to API requests was **not tested**.
 
 ## Repository layout
 
@@ -296,11 +388,12 @@ README.md                  this summary
 docs/
   methodology.md           test sets, metrics, phases and how memory was measured
   original-notes-es/       the original, more detailed reports (Spanish)
-bench/                     benchmark code (Python): LM Studio SDK mode and OpenAI-compatible client mode
+bench/                     benchmark code (Python): LM Studio SDK mode, OpenAI-compatible client mode, agent tasks and loop replay
 results/
   README.md                index of every result file
   lmstudio-qwen4/          LM Studio phases f1-f10 (.jsonl data + .log console output) and tablas.md
   gufo-vs-lmstudio/        client-mode runs against gufo and LM Studio, plus gufo server logs
+  agent-tasks/             scores, judge comments and logs of the agent tasks and of the loop investigation
 configs/                   LM Studio, Hermes Agent and Bionic settings used
 gufo/                      scripts to build gufo on Windows and to start the server
 ```
@@ -326,6 +419,8 @@ Details in [bench/README.md](bench/README.md). Model keys and file paths in `ben
 
 - One machine, one BIOS memory split (64 GB GPU), Windows only. Linux numbers will differ.
 - Most hard-set configurations have 1-5 runs; run-to-run noise is about ±0.08.
+- **The agent tasks have one run per engine**, so a single task score can change a lot between runs. Part of the score comes from one LLM judge (Claude), and Claude also helped write the tasks and checks.
+- The agent-task scores were measured **without** the reasoning cap that the launcher now uses.
 - The test tasks are from mining and geotechnical engineering and are written in Spanish. They reflect one use case, not a general benchmark.
 - Software versions move fast (LM Studio runtimes, gufo, the models themselves). These results are a snapshot from December 2026.
 

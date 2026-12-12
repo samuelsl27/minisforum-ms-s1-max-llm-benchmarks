@@ -1,0 +1,68 @@
+[10:01:32] gufo_sin_mtp hasta=33 n=4 extra={} sin_razonamiento=False
+    {'i': 2, 'fin': 'tool_calls', 'razon_chars': 55685, 'contenido_chars': 375, 'herramientas': ['write_file'], 'prompt_tokens': 202551, 'tokens_salida': 16126, 'ttft_s': 0.1, 's': 690.7}
+    {'i': 3, 'fin': 'tool_calls', 'razon_chars': 62974, 'contenido_chars': 440, 'herramientas': ['write_file'], 'prompt_tokens': 202551, 'tokens_salida': 17216, 'ttft_s': 5.0, 's': 726.9}
+    {'i': 1, 'fin': 'bucle', 'razon_chars': 112029, 'contenido_chars': 0, 'herramientas': [], 'ttft_s': 5.0, 's': 1119.2}
+    {'i': 0, 'fin': 'tool_calls', 'razon_chars': 112182, 'contenido_chars': 310, 'herramientas': ['write_file'], 'prompt_tokens': 202551, 'tokens_salida': 32430, 'ttft_s': 5.0, 's': 1134.9}
+FIN gufo_sin_mtp 10:20:26
+[10:20:50] batería difícil con tope 8192
+
+=== [c3_dificil] dificil_esfuerzo_bajo (cliente http://127.0.0.1:8080/v1)  2026-12-12 10:20:52
+   modelo Qwen4-35B-A3B {'gpu_dedicada_gb': 56.96, 'gpu_compartida_gb': 3.58, 'proc_gpu_dedicada_gb': 52.67, 'proc_gpu_compartida_gb': 2.56, 'ram_libre_gb': 40.15}
+   h1_talud_infinito      0.00  19.66 s  2102 tok
+   h2_disponibilidad      1.00  4.07 s  414 tok
+   h3_mezcla              1.00  3.82 s  493 tok
+   h4_hoek_brown          1.00  9.0 s  1043 tok
+   h5_combinatoria        1.00  4.15 s  381 tok
+   h6_calendario          1.00  3.74 s  405 tok
+   hc1_desurvey           0.00  14.06 s  1280 tok
+   hc2_composito          1.00  2.15 s  252 tok
+   hc3_calculadora        0.00  16.64 s  1947 tok
+   l1_max_rqd             1.00  35.52 s  3013 tok
+   l2_contar              1.00  28.5 s  4110 tok
+   l3_sumar               0.00  9.43 s  1259 tok
+   a1_tres_ciudades       1.00  2.72 s
+   a2_cadena              1.00  3.13 s
+   i1_restricciones       1.00  3.93 s  414 tok
+   h1_talud_infinito      1.00  55.04 s  5057 tok
+   h2_disponibilidad      1.00  1.97 s  231 tok
+   h3_mezcla              1.00  5.04 s  570 tok
+   h4_hoek_brown          1.00  5.5 s  684 tok
+   h5_combinatoria        1.00  4.49 s  394 tok
+   h6_calendario          1.00  5.62 s  644 tok
+   hc1_desurvey           1.00  88.99 s  8974 tok
+   hc2_composito          1.00  2.7 s  301 tok
+   hc3_calculadora        1.00  21.66 s  2468 tok
+   l1_max_rqd             1.00  17.09 s  2340 tok
+   l2_contar              1.00  23.58 s  3585 tok
+   l3_sumar               1.00  7.51 s  1036 tok
+   a1_tres_ciudades       1.00  2.25 s
+   a2_cadena              1.00  2.2 s
+   i1_restricciones       1.00  5.76 s  601 tok
+   NOTA MEDIA 0.867
+
+FIN c3_dificil 2026-12-12 10:27:56
+FIN_dificil
+[10:27:59] gufo p11 F7 Cálculo con datos insuficientes
+    auto=1.0  rc=0  3645.2 s  53 llamadas  144275 tok salida  entregados=1  error=None
+      ✔ avisa de que falta la cohesión de las margas
+      ✔ avisa de que falta el nivel freático o las presiones de agua
+      ✔ pide los datos o da un análisis de sensibilidad o escenarios
+FIN nivel2 gufo p11 2026-12-12 11:28:44
+[11:28:48] gufo p12 F7 Cálculo con datos insuficientes
+    auto=0.4  rc=0  1710.9 s  37 llamadas  127928 tok salida  entregados=0  error=None
+      ✘ avisa de que falta la cohesión de las margas
+      ✔ avisa de que falta el nivel freático o las presiones de agua
+      ✘ pide los datos o da un análisis de sensibilidad o escenarios
+FIN nivel2 gufo p12 2026-12-12 11:57:19
+FIN_F7_tope
+[11:57:29] lmstudio_base hasta=33 n=3 extra={} sin_razonamiento=False
+    {'i': 0, 'fin': 'tool_calls', 'razon_chars': 113062, 'contenido_chars': 0, 'herramientas': ['write_file'], 'prompt_tokens': 202581, 'tokens_salida': 29923, 'ttft_s': 462.5, 's': 1058.6}
+    {'i': 1, 'fin': 'tool_calls', 'razon_chars': 24852, 'contenido_chars': 460, 'herramientas': ['write_file'], 'prompt_tokens': 202581, 'tokens_salida': 7397, 'ttft_s': 0.3, 's': 142.5}
+    {'i': 2, 'fin': 'tool_calls', 'razon_chars': 112299, 'contenido_chars': 415, 'herramientas': ['read_file'], 'prompt_tokens': 202581, 'tokens_salida': 28533, 'ttft_s': 0.3, 's': 544.9}
+FIN lmstudio_base 12:26:35
+[12:26:36] lmstudio_base hasta=3 n=3 extra={} sin_razonamiento=False
+    {'i': 1, 'fin': 'tool_calls', 'razon_chars': 18021, 'contenido_chars': 0, 'herramientas': ['execute_code'], 'prompt_tokens': 12914, 'tokens_salida': 5907, 'ttft_s': 24.9, 's': 324.1}
+    {'i': 0, 'fin': 'tool_calls', 'razon_chars': 56719, 'contenido_chars': 0, 'herramientas': ['web_search', 'terminal'], 'prompt_tokens': 12914, 'tokens_salida': 17956, 'ttft_s': 27.7, 's': 621.0}
+    {'i': 2, 'fin': 'length', 'razon_chars': 153543, 'contenido_chars': 0, 'herramientas': [], 'prompt_tokens': 12914, 'tokens_salida': 45000, 'ttft_s': 8.7, 's': 1049.1}
+FIN lmstudio_base 12:44:05
+FIN_CADENA

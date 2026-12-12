@@ -1,8 +1,10 @@
 @echo off
 rem Starts gufo (built from source) as an OpenAI-compatible server on 127.0.0.1:8080 with Qwen4 35B-A3B UD-Q4_K_XL.
-rem Usage: gufo-server.bat [mtp|dflash2] [context] [sessions]
+rem Usage: gufo-server.bat [mtp|dflash2] [context] [sessions] [reasoning budget]
 rem   default: mtp 1048576 1   (1M context fits only 1 request at a time on a 64 GB GPU allocation)
 rem   alternative with 4 parallel requests: mtp 262144 4
+rem   reasoning budget: max reasoning tokens per answer, default 8192; -1 = no cap. It stops Qwen4 from reasoning in circles
+rem     (README section 9). Without a cap: mtp 1048576 1 -1
 rem Safety choices (see docs\original-notes-es\gufo-security-audit.md):
 rem   - explicit --host 127.0.0.1 (the HOST variable cannot change it); no --mmproj (no vision, so no image_url downloads)
 rem   - GUFO_EXTENSIONS_DIR points to an empty folder: no extension DLLs are loaded
@@ -19,6 +21,8 @@ set "CTX=%~2"
 if "%CTX%"=="" set "CTX=1048576"
 set "SES=%~3"
 if "%SES%"=="" set "SES=1"
+set "CAP=%~4"
+if "%CAP%"=="" set "CAP=8192"
 set "GUFO_EXTENSIONS_DIR=C:\Gufo\extensiones-vacia"
 if not exist "%GUFO_EXTENSIONS_DIR%" mkdir "%GUFO_EXTENSIONS_DIR%"
 set "HOST="
@@ -31,6 +35,6 @@ if /i "%MODE%"=="dflash2" (
 ) else (
   set "SPEC=--speculative mtp"
 )
-echo gufo %MODE%, context %CTX%, sessions %SES%, http://127.0.0.1:8080/v1
-"%EXE%" serve --host 127.0.0.1 --port 8080 llm --model "%MOD%" --context %CTX% --sessions %SES% %SPEC%
+echo gufo %MODE%, context %CTX%, sessions %SES%, reasoning budget %CAP%, http://127.0.0.1:8080/v1
+"%EXE%" serve --host 127.0.0.1 --port 8080 llm --model "%MOD%" --context %CTX% --sessions %SES% --reasoning-budget %CAP% %SPEC%
 endlocal

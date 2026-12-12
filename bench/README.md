@@ -43,3 +43,27 @@ $env:PYTHONIOENCODING = "utf-8"
 ```
 
 Phases: `c0_humo` (smoke test), `c1_velocidad` (512 / 16K / 32K prompts), `c2_aguja` (125K needle), `c3_dificil` (hard set, 2 runs, effort low).
+
+## Agent tasks (gufo vs LM Studio in real work)
+
+These scripts drive real programs, so they need more than a model server: QGIS 4 and BricsCAD open with their MCP servers, plus MCP servers for VectorCraft and Word, and Hermes Agent for level 2. The MCP launchers are in `LANZADORES` (`agente.py`); the test folder is `C:\IA_Pruebas\spec012`. **Adapt both to your PC.** Read them as a reference more than as a ready-made tool.
+
+| File | Purpose |
+|---|---|
+| `preparar_spec012.py` | Downloads the laws (BOE), the building code and the web pages once, with SHA-256, and writes the three invented pages |
+| `datos_spec012.py`, `nivel2_datos.py` | Synthetic data (GIS, drawings, drillholes, reports, code projects) and reference answers. Names of companies, sites and concessions in them are fictional |
+| `agente.py` | Agent loop with real MCP servers, a guard for tools and paths, and a full log |
+| `herramientas_banco.py` | Own tools: sandbox files and tests, offline web, law search |
+| `tareas_agente.py`, `agente_bench.py` | The 25 level-1 tasks with their checks, and the runner: `--url ... --motor gufo --pasada 1 [--solo A1,B2]` |
+| `nivel2_encargos.py`, `nivel2_hermes.py` | The 8 level-2 assignments and their runner through the Hermes CLI. `--sin-apps` leaves QGIS and BricsCAD alone |
+| `nivel2_repuntuar.py` | Scores finished level-2 runs again after a check is fixed |
+| `validar_spec012.py`, `nivel2_validar.py` | Check the checks with reference and empty answers |
+| `juez.py` | Blind judging: `preparar` / `combinar` (level 1), `preparar_n2` / `combinar_n2` (level 2) |
+| `bucle.py`, `bucle_informe.py` | Replays one request of a Hermes session N times and summarises it. **The original session export is not included**: use one of your own |
+| `repetition_guard_hermes.py` | Hermes' loop detector (MIT, see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)) |
+
+Extra packages: `mcp shapely ezdxf python-docx pypdf scipy numpy`.
+
+**Warnings**
+- Level 1 clears the project open in QGIS and opens test drawings in BricsCAD. Do not run it over your own work.
+- `nivel2_hermes.py` lets the agent use a terminal and starts `gufo/gufo-server.bat`, which now caps reasoning at 8,192 tokens. To repeat the published runs, start gufo first with `gufo-server.bat mtp 1048576 1 -1`.

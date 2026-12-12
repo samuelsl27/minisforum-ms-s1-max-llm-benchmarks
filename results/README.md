@@ -1,6 +1,6 @@
 # Results index
 
-Each `.jsonl` file has one JSON line per configuration and run. It includes the date, the model, the runtime or server URL, every load setting, memory after loading, and every measurement:
+Files in `lmstudio-qwen4/` and `gufo-vs-lmstudio/`: each `.jsonl` file has one JSON line per configuration and run. It includes the date, the model, the runtime or server URL, every load setting, memory after loading, and every measurement:
 - speed: `ttft_s`, `pp_tps`, `tg_tps`, tokens;
 - needle hits (`aciertos`);
 - each task with its score (`nota`), time, tokens and, for code tasks, the generated code.
@@ -44,3 +44,21 @@ Field names are in Spanish: `fase` phase, `nombre` configuration name, `fecha` d
 | `servidor_mtp_1m_2.log` | 1M × 2: loads in 41 s, about 87 GB (spills into system RAM) |
 | `servidor_mtp_1m_4.log` | 1M × 4: `load_failed` (each session reserves 24.5 GB) |
 | `diagnose.txt` | `gufo diagnose`: PASS on gfx1151 with ROCm 10.1.0 (machine fingerprint removed) |
+
+## `agent-tasks/`: real agent work, gufo vs LM Studio (2026-12-11 and 2026-12-12)
+
+Scores, judge comments and console logs, in Spanish. `tarea` / `encargo` = task / assignment, `motor` = engine, `auto` / `nota_auto` = automatic score (0-1), `juez` = blind judge (0-10), `final` = combined score, `motivo_juez` = judge's reason, `llamadas` = tool calls, `fin` = how it ended.
+
+| File | Content |
+|---|---|
+| `tablas.md`, `notas_finales.json` | **Level 1 final results**: 25 tasks, per block and per task |
+| `gufo_p1.log`, `lmstudio_p1.log`, `gufo_p1/`, `lmstudio_p1/` | Level 1 console output with every check, and per-task summary |
+| `validacion_comprobaciones.txt` | Check validation: reference solution = 1.0, empty answer = 0 |
+| `tablas_nivel2.md`, `notas_finales_nivel2.json` | **Level 2 final results**: 8 assignments through Hermes Agent |
+| `nivel2/*_p1.log`, `nivel2/*_p1/resumen.jsonl` | Level 2 console output and summary, **before** some checks were fixed: gufo F2 and F6 and LM Studio F5 show lower automatic scores than the final ones |
+| `nivel2/gufo_p11/`, `nivel2/gufo_p12/` | F7 again with the 8,192-token reasoning cap |
+| `bucle/bucle.jsonl` | Loop investigation: one line per replay (`hasta` 33 = call 17, 3 = call 2; `bucle` = exact loop; `razon_chars` = reasoning length; `tokens_salida` = output tokens, `s` = seconds). The last 2 lines (`gufo_lanzador_tope`) check the final launcher. The model's text was removed |
+| `bucle/gufo_mtp.log`, `bucle/cadena.log` | Console output of the replays, of the hard set and of F7 with the cap |
+| `bucle/dificil_tope8k/` | Hard set with the cap, 2 runs: 0.87 |
+
+**Not published**: full conversations (they contain third-party web pages, complete laws and Hermes' system prompt), the delivered files and the judge packages.

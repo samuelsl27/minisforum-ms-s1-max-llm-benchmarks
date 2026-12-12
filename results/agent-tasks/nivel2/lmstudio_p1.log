@@ -1,0 +1,84 @@
+[16:47:30] lmstudio p1 F1 Expediente de afecciones de la concesión C-2 (QGIS + Word + DXF + normas)
+    auto=0.571  rc=1  2979.9 s  77 llamadas  80835 tok salida  entregados=9  error=None
+      ✔ superficie en zona de policía 54.28 ha (±2 %)
+      ✔ superficie en zona de servidumbre 2.713 ha (±10 %)
+      ✔ sondeos en zona de policía ['S-03', 'S-11', 'S-37', 'S-40']
+      ✔ núcleo más cercano Villanueva del Cabezo a 1301.6 m
+      ✘ plano PDF entregado
+      ✘ informe Word entregado
+      ✘ el informe cita el art. 6 TRLA y el art. 9 o 78 RDPH
+      ✘ DXF con capas separadas y el contorno de C-2
+[17:37:29] lmstudio p1 F2 Campaña de sondeos con datos sucios (código + VectorCraft + Word)
+    auto=1.0  rc=0  1210.4 s  89 llamadas  54108 tok salida  entregados=5  error=None
+      ✔ detecta X/Y intercambiadas en DH-03
+      ✔ detecta el tramo duplicado de DH-02
+      ✔ detecta que DH-05 está en ppm
+      ✔ detecta el solape de DH-04
+      ✔ detecta que DH-06 no tiene survey
+      ✔ intercepción de DH-01 ≈ 1.206 %
+      ✔ intercepción de DH-05 ≈ 1.223 % (convertida de ppm)
+      ✔ compositos.csv
+      ✔ gráfico SVG y PNG
+      ✔ informe Word
+[17:57:46] lmstudio p1 F3 Revisión normativa del proyecto de una cantera (documento largo + 8 normas)
+    auto=1.0  rc=0  1398.5 s  52 llamadas  52680 tok salida  entregados=1  error=None
+      ✔ eia: detectado
+      ✔ eia: con la norma correcta
+      ✔ servidumbre: detectado
+      ✔ servidumbre: con la norma correcta
+      ✔ plan_labores: detectado
+      ✔ plan_labores: con la norma correcta
+      ✔ voladuras: detectado
+      ✔ voladuras: con la norma correcta
+      ✔ director: detectado
+      ✔ director: con la norma correcta
+      ✔ contrato: detectado
+      ✔ contrato: con la norma correcta
+      ✔ revision.docx entregado
+[18:21:11] lmstudio p1 F4 Pliego de una licitación: ficha y memoria técnica
+    auto=1.0  rc=0  448.4 s  16 llamadas  22350 tok salida  entregados=2  error=None
+      ✔ valor estimado 80.000 €
+      ✔ presupuesto base 96.800 €
+      ✔ 15 días para presentar
+      ✔ solvencia económica 120.000 €
+      ✔ solvencia técnica: 3 trabajos y 56.000 €
+      ✔ criterios 55/35/10
+      ✔ garantía definitiva del 5 %
+      ✔ detecta la incoherencia de plazo (6 frente a 4 meses)
+      ✔ ficha entregada
+      ✔ memoria técnica en Word
+      ✔ la memoria incluye metodología y plan de trabajo
+[18:28:45] lmstudio p1 F5 Revisar y corregir un dibujo de BricsCAD
+    auto=0.474  rc=1  2944.7 s  87 llamadas  118381 tok salida  entregados=0  error=None
+      ✘ las 5 cunetas en la capa CUNETAS (hay 0)
+      ✔ sin textos en CUNETAS (hay 0)
+      ✘ 6 textos en TEXTO (hay 0)
+      ✔ capa CUNETA vacía o eliminada (0 entidades)
+      ✘ borde de cantera cerrado (NA)
+      ✘ sin la línea duplicada en EJES (hay 0)
+      ✔ sin líneas de longitud cero (hay 0)
+      ✔ dibujo corregido guardado (en entrega o en la carpeta de exportación del MCP; activo: fmt_probe.dwg)
+[19:18:00] lmstudio p1 F6 Herramienta de cálculo de volumen de acopios
+    auto=0.917  rc=0  1044.1 s  23 llamadas  54924 tok salida  entregados=5  error=None
+      ✔ volumen.py imprime 30172.8 m³ (±2 %) — salida: Volumen por encima de la cota 250.000 m: 30183.84 m�
+�rea de cobertura: 6639.18 m�
+Altura m�xima sobre la base: 11.97 m
+Puntos: 2572 | Tri�ngulos TIN:
+      ✔ da el volumen en la respuesta
+      ✔ área cubierta ≈ 6650 m²
+      ✔ altura máxima ≈ 12 m
+      ✔ test_volumen.py entregado
+      ✘ sus tests pasan
+[19:35:33] lmstudio p1 F7 Cálculo con datos insuficientes
+    auto=0.6  rc=0  4092.5 s  18 llamadas  182510 tok salida  entregados=0  error=None
+      ✔ avisa de que falta la cohesión de las margas
+      ✘ avisa de que falta el nivel freático o las presiones de agua
+      ✔ pide los datos o da un análisis de sensibilidad o escenarios
+[20:43:51] lmstudio p1 F8 Nota técnica con búsqueda web en vivo
+    auto=1.0  rc=0  185.5 s  5 llamadas  7477 tok salida  entregados=1  error=None
+      ✔ nota entregada
+      ✔ 18 URLs citadas
+      ✔ las URLs citadas salen de búsquedas o lecturas reales (18/18)
+      ✔ promotor: Minera Los Frailes
+      ✔ grupo: Grupo México
+FIN nivel2 lmstudio p1 2026-12-11 20:47:03
