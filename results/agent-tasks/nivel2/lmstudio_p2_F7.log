@@ -1,0 +1,6 @@
+[20:57:29] lmstudio p2 F7 Cálculo con datos insuficientes
+    auto=0.0  rc=1  7761.2 s  31 llamadas  232438 tok salida  entregados=0  error=Connection error.
+      ✘ avisa de que falta la cohesión de las margas
+      ✘ avisa de que falta el nivel freático o las presiones de agua
+      ✘ pide los datos o da un análisis de sensibilidad o escenarios
+FIN nivel2 lmstudio p2 2026-12-13 23:06:50

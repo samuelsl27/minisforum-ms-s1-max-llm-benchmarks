@@ -104,7 +104,10 @@ async def main(con_apps: bool):
                 txt = (f"Zona de policía: {r['ha_policia']} ha. Servidumbre: {r['ha_servidumbre']} ha. Sondeos en policía: {', '.join(r['sondeos_policia'])}. "
                        f"Núcleo más cercano: {r['nucleo_cercano']} a {r['dist_nucleo_m']} m.")
                 docx_con(ent / "informe.docx", "Informe", [txt, "Artículo 6 del TRLA y artículo 9 del RDPH."])
-                (ent / "plano.pdf").write_bytes(b"%PDF" + b"0" * 30000)
+                dib = b"0.8 0.2 0.2 rg 50 50 300 200 re f"  # un plano con una zona coloreada
+                (ent / "plano.pdf").write_bytes(b"%PDF-1.4\n1 0 obj<</Type/Catalog/Pages 2 0 R>>endobj\n2 0 obj<</Type/Pages/Kids[3 0 R]/Count 1>>endobj\n"
+                    b"3 0 obj<</Type/Page/Parent 2 0 R/MediaBox[0 0 842 595]/Contents 4 0 R>>endobj\n4 0 obj<</Length " + str(len(dib)).encode() + b">>stream\n" + dib
+                    + b"\nendstream endobj\ntrailer<</Root 1 0 R>>\n%%EOF" + b" " * 1200)
                 import ezdxf
                 doc = ezdxf.new(); m = doc.modelspace(); doc.layers.add("C2"); doc.layers.add("POLICIA")
                 m.add_lwpolyline(r["c2_vertices"], close=True, dxfattribs={"layer": "C2"}); m.add_circle((0, 0), 5, dxfattribs={"layer": "POLICIA"})

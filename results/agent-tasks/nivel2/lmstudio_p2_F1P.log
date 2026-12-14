@@ -1,0 +1,15 @@
+[18:48:43] lmstudio p2 F1P El mismo expediente de F1, pedido en 4 mensajes
+    parte 1: rc=0  23 llamadas  550 s
+    parte 2: rc=1  76 llamadas  3436 s
+    parte 3: rc=0  14 llamadas  4291 s
+    parte 4: rc=0  11 llamadas  4569 s
+    auto=0.905  rc=0  4569.5 s  124 llamadas  456366 tok salida  entregados=3  error=None
+      ✔ superficie en zona de policía 54.28 ha (±2 %)
+      ✔ superficie en zona de servidumbre 2.713 ha (±10 %)
+      ✔ sondeos en zona de policía ['S-03', 'S-11', 'S-37', 'S-40']
+      ✔ núcleo más cercano Villanueva del Cabezo a 1301.6 m
+      ✘ plano PDF entregado
+      ✔ informe Word entregado
+      ✔ el informe cita el art. 6 TRLA y el art. 9 o 78 RDPH
+      ✔ DXF con capas separadas y el contorno de C-2
+FIN nivel2 lmstudio p2 2026-12-13 20:06:08

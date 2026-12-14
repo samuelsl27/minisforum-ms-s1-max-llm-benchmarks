@@ -15,7 +15,7 @@ async def main(ejec, solo):
         nota, det = await e.comprobar(w, r, None)
         if abs(nota - (r.get("nota_auto") or 0)) > 1e-6:
             print(f"{e.id}: {r.get('nota_auto')} -> {round(nota, 4)}")
-            r["nota_auto_original"] = r.get("nota_auto"); r["nota_auto"] = round(nota, 4); r["detalle_auto"] = det
+            r.setdefault("nota_auto_original", r.get("nota_auto")); r["nota_auto"] = round(nota, 4); r["detalle_auto"] = det
             f.write_text(json.dumps(r, ensure_ascii=False, indent=1), encoding="utf-8")
         else:
             print(f"{e.id}: sin cambios ({nota:.3f})")

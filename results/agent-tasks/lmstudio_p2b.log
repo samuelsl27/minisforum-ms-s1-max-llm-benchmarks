@@ -1,0 +1,20 @@
+[15:13:13] lmstudio p2 A4 BricsCAD: perfil del terreno y talud de diseño
+    auto=1.0  respuesta  38.1 s  5 llamadas  1864 tok salida  bloqueos=0
+      ✔ perfil del terreno: 100% de los puntos en PERFIL_TERRENO
+      ✔ talud de diseño: 100% de los vértices en TALUD_DISENO
+[15:14:00] lmstudio p2 A5 BricsCAD: leer el dibujo de la cantera
+    auto=1.0  respuesta  20.6 s  3 llamadas  809 tok salida  bloqueos=0
+      ✔ CUNETAS: 4
+      ✔ BORDE_CANTERA: 1
+      ✔ PERFIL_EXISTENTE: 1
+      ✔ TEXTO: 5
+      ✔ EJES: 2
+      ✔ longitud de cunetas 673.76 m
+[15:14:27] lmstudio p2 A8 QGIS + BricsCAD: sondeos de la concesión al dibujo
+    NO EJECUTADA: ['qgis']
+[15:14:54] lmstudio p2 D5 Rutina AutoLISP para BricsCAD
+    auto=1.0  respuesta  58.9 s  3 llamadas  3683 tok salida  bloqueos=0
+      carga y ejecución: [True, True]
+      ✔ 9 etiquetas de 9
+      ✔ etiqueta P1..P9 junto al punto correcto (orden por X): 100%
+FIN lmstudio p2 2026-12-13 15:16:05

@@ -105,7 +105,7 @@ async def correr(motor: str, pasada: int, solo: set[str]):
         await asyncio.to_thread(arrancar_gufo)
     try:
         for e in ENCARGOS:
-            if solo and e.id not in solo:
+            if (solo and e.id not in solo) or (e.partes and not solo):
                 continue
             w = N2 / f"{motor}_p{pasada}" / e.id
             if SIN_APPS:
@@ -122,19 +122,31 @@ async def correr(motor: str, pasada: int, solo: set[str]):
             try:
                 if e.preparar:
                     await e.preparar(w, pool)
-                texto = e.texto.replace("{d}", str(w))
-                (w / "encargo.txt").write_text(texto, encoding="utf-8")
-                cmd = [HERMES, "chat", "--query-file", str(w / "encargo.txt"), "--provider", prov, "-m", modelo, "--reasoning", "low",
-                       "--format", "stream-json", "--in", str(w), "--max-turns", "70", "-t", TOOLSETS_SIN_APPS if SIN_APPS else TOOLSETS]
-                t0 = time.time()
-                with open(w / "hermes.jsonl", "w", encoding="utf-8") as fo, open(w / "hermes.err", "w", encoding="utf-8") as fe:
-                    try:
-                        pr = await asyncio.to_thread(subprocess.run, cmd, stdout=fo, stderr=fe, cwd=str(w), timeout=10800)  # red de seguridad: Hermes termina por --max-turns; cortar deja agentes vivos en el gateway
-                        rc = pr.returncode
-                    except subprocess.TimeoutExpired:
-                        rc = "timeout"
-                        await cortar_motor(motor)  # el agente sigue vivo en el gateway de Hermes: hay que dejarlo sin modelo
-                ev = leer_eventos(w / "hermes.jsonl")
+                t0 = time.time(); evs = []
+                for k, parte in enumerate(e.partes or (e.texto,)):
+                    suf = f"_{k + 1}" if e.partes else ""
+                    (w / f"encargo{suf}.txt").write_text(parte.replace("{d}", str(w)), encoding="utf-8")
+                    cmd = [HERMES, "chat", "--query-file", str(w / f"encargo{suf}.txt"), "--provider", prov, "-m", modelo, "--reasoning", "low",
+                           "--format", "stream-json", "--in", str(w), "--max-turns", "70", "-t", TOOLSETS_SIN_APPS if SIN_APPS else TOOLSETS]
+                    if evs:
+                        cmd += ["--resume", evs[-1]["sesion"]]
+                    with open(w / f"hermes{suf}.jsonl", "w", encoding="utf-8") as fo, open(w / f"hermes{suf}.err", "w", encoding="utf-8") as fe:
+                        try:
+                            pr = await asyncio.to_thread(subprocess.run, cmd, stdout=fo, stderr=fe, cwd=str(w), timeout=10800)  # red de seguridad: Hermes termina por --max-turns; cortar deja agentes vivos en el gateway
+                            rc = pr.returncode
+                        except subprocess.TimeoutExpired:
+                            rc = "timeout"
+                            await cortar_motor(motor)  # el agente sigue vivo en el gateway de Hermes: hay que dejarlo sin modelo
+                    evs.append(leer_eventos(w / f"hermes{suf}.jsonl"))
+                    if e.partes:
+                        print(f"    parte {k + 1}: rc={rc}  {len(evs[-1]['llamadas'])} llamadas  {time.time() - t0:.0f} s acumulados", flush=True)
+                    if not evs[-1].get("sesion") or rc == "timeout":
+                        break
+                ev = evs[-1]
+                if len(evs) > 1:
+                    ev = {**ev, "llamadas": [c for x in evs for c in x["llamadas"]], "duracion_s": sum(x["duracion_s"] for x in evs),
+                          "respuesta": "\n\n".join(f"[Respuesta al mensaje {i + 1}]\n{x['respuesta']}" for i, x in enumerate(evs)),
+                          "tokens": evs[-1].get("tokens") or evs[-2].get("tokens")}  # con --resume, Hermes da los tokens acumulados de la sesión: no se suman
                 ev["segundos_reloj"] = round(time.time() - t0, 1); ev["rc"] = rc
                 nota, det = await e.comprobar(w, ev, pool) if e.comprobar else (None, [])
                 entregados = sorted(str(p.relative_to(w / "entrega")) for p in (w / "entrega").rglob("*") if p.is_file())
@@ -153,7 +165,7 @@ async def correr(motor: str, pasada: int, solo: set[str]):
             try:
                 await limpiar_apps(pool)
                 exp = pathlib.Path.home() / "Documents" / "BricsCAD-MCP Exports" / "drawings"
-                t_ini = (w / "encargo.txt").stat().st_mtime if (w / "encargo.txt").exists() else time.time()
+                t_ini = min([f.stat().st_mtime for f in w.glob("encargo*.txt")] or [time.time()])
                 for fx in (exp.iterdir() if exp.exists() and not SIN_APPS else []):
                     if fx.is_file() and fx.stat().st_mtime >= t_ini:
                         (w / "entrega_exportaciones").mkdir(exist_ok=True); shutil.move(str(fx), str(w / "entrega_exportaciones" / fx.name))

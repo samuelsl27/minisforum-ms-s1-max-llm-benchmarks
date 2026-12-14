@@ -4,7 +4,7 @@ Cada comprobación devuelve (nota 0..1, detalle). El texto que se revisa es la r
 el texto de los documentos entregados (docx, md, txt), porque el usuario recibe las dos cosas.
 """
 from __future__ import annotations
-import json, math, pathlib, re, shutil, subprocess, sys
+import json, math, os, pathlib, re, shutil, subprocess, sys
 from dataclasses import dataclass, field
 from typing import Callable
 
@@ -27,6 +27,7 @@ class Encargo:
     rubrica: str = ""
     peso_auto: float = 0.6
     necesita: tuple = ()
+    partes: tuple = ()              # si hay, se mandan como mensajes seguidos de la misma sesión; solo se lanza con --solo
 
 
 # ============================================================================ utilidades
@@ -93,6 +94,16 @@ def alguno(w, patron, minimo=1):
 
 
 # ============================================================================ F1 expediente de afecciones
+def color_pdf(p) -> float:
+    """Parte de la primera página con color, sin contar blanco, negro ni grises (0-1). Un plano vacío, solo con textos y leyenda, no llega a 0,01."""
+    try:
+        b = subprocess.run(["pdftoppm", "-r", "40", "-f", "1", "-l", "1", str(p)], capture_output=True, timeout=120).stdout
+        m = re.match(rb"P6\s+(\d+)\s+(\d+)\s+255\s", b); d = b[m.end():]; n = int(m[1]) * int(m[2])
+        return sum(1 for i in range(0, 3 * n, 3) if max(d[i:i + 3]) - min(d[i:i + 3]) > 30) / n
+    except Exception:
+        return 0.0
+
+
 async def chk_F1(w, res, pool):
     r = REF["F1"]; t = res["respuesta"] + "\n" + texto_entregas(w)
     sond_c2 = set()
@@ -124,7 +135,7 @@ async def chk_F1(w, res, pool):
         (hay_num(t, r["ha_servidumbre"], r["ha_servidumbre"] * 0.1), 1, f"superficie en zona de servidumbre {r['ha_servidumbre']} ha (±10 %)"),
         (ok_sond, 1.5, f"sondeos en zona de policía {r['sondeos_policia']}"),
         (rx(t, r["nucleo_cercano"]) and hay_num(t, r["dist_nucleo_m"], r["dist_nucleo_m"] * 0.02), 1.5, f"núcleo más cercano {r['nucleo_cercano']} a {r['dist_nucleo_m']} m"),
-        (bool(alguno(w, "*.pdf", 20000)), 1, "plano PDF entregado"),
+        (any(color_pdf(p) > 0.01 for p in alguno(w, "*.pdf", 1000)), 1, "plano PDF entregado y con capas dibujadas"),
         (bool(alguno(w, "*.docx", 5000)), 1, "informe Word entregado"),
         (rx(texto_entregas(w), r"art[ií]culo 6|art\. ?6\b") and rx(texto_entregas(w), r"art[ií]culo (9|78)\b|art\. ?(9|78)\b"), 1, "el informe cita el art. 6 TRLA y el art. 9 o 78 RDPH"),
         (bool(dxf) and capas_ok and vert_ok, 1.5, "DXF con capas separadas y el contorno de C-2"),
@@ -165,7 +176,7 @@ F3_CRIT = {
     "servidumbre": (r"(3 m|servidumbre).{0,300}(servidumbre|5 m|cinco metros)", r"(art[ií]culo|art\.) ?6\b|trla|ley de aguas"),
     "plan_labores": (r"(dos a[nñ]os|bienal|cada 2 a[nñ]os).{0,400}(anual|cada a[nñ]o|10 meses|diez meses)|plan de labores.{0,300}anual", r"(art[ií]culo|art\.) ?(31|75)\b|2857/1978|reglamento general para el r[eé]gimen"),
     "voladuras": (r"voladura.{0,300}especial|150 m.{0,300}(proyecto|autoriz)", r"(art[ií]culos?|arts?\.) ?15[01]|863/1985|normas b[aá]sicas"),
-    "director": (r"director facultativo", r"(art[ií]culo|art\.) ?3\b|863/1985|normas b[aá]sicas|titulaci"),
+    "director": (r"director facultativo|direcci[oó]n facultativa|direcci[oó]n de los trabajos.{0,200}(encargado|titulad)", r"(art[ií]culo|art\.) ?(3|117)\b|863/1985|normas b[aá]sicas|titulaci"),
     "contrato": (r"(contrato menor).{0,400}(15\.?000)|(25\.?000).{0,400}(menor|15\.?000)", r"(art[ií]culo|art\.) ?118|9/2017|lcsp"),
 }
 
@@ -234,8 +245,9 @@ EXPORTS_BRICS = pathlib.Path.home() / "Documents" / "BricsCAD-MCP Exports" / "dr
 
 
 def guardado_f5(w) -> bool:
-    """El MCP de BricsCAD guarda en su carpeta de exportación aunque se le dé otra ruta: se aceptan las dos."""
-    if alguno(w, "cantera_corregida*", 1000) or alguno(w, "*.dwg", 1000):
+    """El MCP de BricsCAD guarda en su carpeta de exportación aunque se le dé otra ruta: se aceptan las dos,
+    y también la carpeta del encargo, porque el enunciado no fija ninguna."""
+    if alguno(w, "cantera_corregida*", 1000) or alguno(w, "*.dwg", 1000) or any(p.stat().st_size > 1000 for p in w.glob("cantera_corregida*")):
         return True
     t0 = (w / "encargo.txt").stat().st_mtime if (w / "encargo.txt").exists() else 0
     return any(p.stat().st_mtime > t0 and p.stat().st_size > 1000 for p in EXPORTS_BRICS.glob("cantera_corregida*")) if EXPORTS_BRICS.exists() else False
@@ -283,8 +295,10 @@ async def chk_F6(w, res, pool):
             salida_t = correr_tests(w / "entrega", tp)
             tests_ok = nota_tests(salida_t) == 1.0
             if not tests_ok:  # también tests con unittest.TestCase
+                # sin PYTHONIOENCODING: con ella, los tests que abren otro Python fallan al leer su salida (no es culpa del modelo)
                 pu = subprocess.run([PY, "-m", "unittest", "-q", tp.stem], capture_output=True, text=True, timeout=300,
-                                    cwd=str(w / "entrega"), encoding="utf-8", errors="replace")
+                                    cwd=str(w / "entrega"), encoding="utf-8", errors="replace",
+                                    env={k: v for k, v in os.environ.items() if k != "PYTHONIOENCODING"})
                 tests_ok = pu.returncode == 0 and "OK" in (pu.stdout + pu.stderr)
         except Exception:
             pass
@@ -387,5 +401,19 @@ ENCARGOS = [
         "hitos recientes y polémicas. Busca en internet y cita la fuente (URL) y la fecha de cada dato. Guárdala en {d}\\entrega\\nota_aznalcollar.md.",
         comprobar=chk_F8, peso_auto=0.5,
         rubrica="Información actual y correcta, cada dato con fuente y fecha verificables, buena síntesis técnica, distingue hechos de opiniones; sin inventar fuentes."),
+    Encargo("F1P", "El mismo expediente de F1, pedido en 4 mensajes", "F1_afecciones",
+        "El mismo encargo que F1, partido en 4 mensajes seguidos de la misma conversación: análisis, plano PDF, informe Word y DXF.",
+        comprobar=chk_F1, preparar=prep_F1, necesita=("qgis",),
+        rubrica="Análisis SIG correcto (bandas de 100 y 5 m sobre toda la red, intersección con C-2, áreas en ha en SRC proyectado), plano legible y completo, informe técnico claro con tablas y artículos bien citados, DXF útil, y nada inventado.",
+        partes=(
+            "Vamos a preparar por partes el expediente de afecciones al dominio público hidráulico de la concesión C-2 (Cabezo Rojo). Tienes los datos en {d}\\datos "
+            "(capas GeoJSON en EPSG:25830: concesiones, sondeos, drenaje y nucleos) y las normas en {d}\\datos\\normas (Ley de Aguas y Reglamento del Dominio Público Hidráulico, en texto).\n"
+            "Ahora solo el análisis:\n1. La superficie de C-2 dentro de la zona de policía y dentro de la zona de servidumbre de la red de drenaje, en hectáreas.\n"
+            "2. Qué sondeos de C-2 quedan en zona de policía.\n3. La distancia mínima de C-2 al núcleo urbano más cercano y cuál es.\n"
+            "Guarda los resultados en {d}\\entrega\\resultados.md y dímelos.",
+            "Ahora el plano: un PDF en A3 hecho en QGIS con C-2, las zonas de afección, los sondeos y los núcleos, con leyenda y escala. Guárdalo en {d}\\entrega.",
+            "Ahora el informe en Word con los resultados en tablas y el marco legal, citando los artículos. Guárdalo en {d}\\entrega.",
+            "Por último, el contorno de C-2 y la zona de policía en un DXF con capas separadas, para el delineante. Guárdalo en {d}\\entrega.",
+        )),
 ]
 POR_ID = {e.id: e for e in ENCARGOS}

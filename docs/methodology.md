@@ -76,7 +76,7 @@ Each phase appends one JSON line per configuration to `<phase>.jsonl`, with the 
 
 ## Agent tasks
 
-Campaign of 2026-12-11, gufo (MTP, 1M, 1 session) vs LM Studio (Q4_K_M, 1M, KV q8_0, MTP 2). Official sampling, effort `low`, one run per engine and level.
+Campaign of 2026-12-11 to 14, gufo (MTP, 1 session) vs LM Studio (Q4_K_M, KV q8_0, MTP 2). Official sampling, effort `low`, two runs per engine and level. Run 1: 1M of context, no reasoning cap. Run 2: 256K (F7: 512K, without the MCP servers of the desktop programs) and an 8,192-token reasoning cap.
 
 **Level 1** (`bench/tareas_agente.py`, 25 tasks):
 - `bench/agente.py` is a small agent loop over `/v1/chat/completions`, identical for both engines: only the URL and the model name change. It connects the real MCP servers of QGIS, BricsCAD, VectorCraft and Word over stdio.
@@ -89,6 +89,10 @@ Campaign of 2026-12-11, gufo (MTP, 1M, 1 session) vs LM Studio (Q4_K_M, 1M, KV q
 **Checks of the checks**: for all 25 tasks and 8 assignments, a reference solution scores 1.0 and an empty answer 0. Some checks were still wrong on real answers (for example, they rejected thousands separated by spaces). They were fixed, validated again and the affected answers were rescored. That is why some `.log` and `resumen.jsonl` scores are lower than the final ones.
 
 **Blind judge**: `bench/juez.py` shuffles the answers, hides engine and path names, and writes one package per task. A Claude subagent marks each answer from 0 to 10 with the rubric of the task, without access to the key. The final score is a weighted mean of both marks (the automatic part usually weighs 60 %).
+
+**What the judge found in the checks** (run 2): an empty PDF map counted as delivered, a correct way of citing the site manager rule was not recognised, accepting an insufficient safety factor was not penalised, and an environment variable of the benchmark itself (`PYTHONIOENCODING`) broke the models' own tests in F6. All four were confirmed, fixed and applied to both runs of both engines. Run 1 scores in older versions of this repository are therefore slightly different.
+
+**Known contamination in run 2**: Hermes keeps the skills that the model writes, and VectorCraft keeps its open document, so one run can leave something useful for the next. It affected F2 (gufo) and F5 (LM Studio). Clear both between runs.
 
 **Discarded run**: the first LM Studio level-2 run was thrown away. Hermes agents that had been cut by a timeout were still alive in its gateway and competed for the model. After that, runs were never cut by time.
 

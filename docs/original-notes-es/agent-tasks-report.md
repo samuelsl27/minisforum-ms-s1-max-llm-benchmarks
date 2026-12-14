@@ -1,86 +1,91 @@
 # Informe — Calidad en tareas reales: gufo frente a LM Studio (spec 012)
 
-> Medido el 2026-12-11 en el PC de pruebas, con Qwen4 35B A3B en los dos motores.
-> - gufo v0.41.0: UD-Q4_K_XL, MTP, 1M de contexto y 1 sesión.
-> - LM Studio 0.4.30: Q4_K_M, Vulkan, 1M, KV q8_0, MTP 2 y 4 sesiones (configuración de la spec 010).
+> Medido entre el 2026-12-11 y el 2026-12-14 en el PC de pruebas, con Qwen4 35B A3B en los dos motores y **dos pasadas por motor**.
+> - gufo v0.41.0: UD-Q4_K_XL, MTP y 1 sesión.
+> - LM Studio 0.4.30: Q4_K_M, Vulkan, KV q8_0, MTP 2 y 4 sesiones (configuración de la spec 010).
+> - Pasada 1 con 1M de contexto y sin tope de razonamiento. Pasada 2 con 256K (F7 con 512K) y tope de 8.192 tokens, en los dos motores. Detalle en el §7.
 >
-> Muestreo oficial y esfuerzo de razonamiento **bajo** en los dos. **Una pasada por motor y nivel**: la nota de una tarea suelta puede variar bastante entre pasadas.
+> Muestreo oficial y esfuerzo de razonamiento **bajo** en los dos.
 >
 > Datos en este repositorio: `results/agent-tasks/` (notas, tablas, métricas y registros de consola). Las conversaciones completas y los trabajos entregados no se publican.
 
 ## Resumen
 
-| | gufo | LM Studio |
+| Nota final (0-1), media de las dos pasadas | gufo | LM Studio |
 |---|---|---|
-| **Nivel 1**: 25 tareas sueltas con un arnés propio y los MCP reales; nota final | **0,83** | 0,78 |
-| Nivel 1, tiempo total | **16 min** | 30 min |
-| **Nivel 2**: 8 encargos completos lanzados en **Hermes**; nota final | 0,76 | **0,81** |
-| Nivel 2 sin F7, el encargo en el que gufo entró en bucle | **0,87** | 0,85 |
-| Nivel 2, tiempo total | **148 min** | 238 min |
+| **Nivel 1**: 25 tareas sueltas con un arnés propio y los MCP reales | 0,79 | 0,78 |
+| Nivel 1, minutos por pasada | **16** | 33 |
+| **Nivel 2**: encargos completos en **Hermes**, los 7 que tienen las dos pasadas en los dos motores (sin F7) | 0,89 | 0,83 |
+| Nivel 2 sin F7, minutos por pasada | **84** | 158 |
+| **F7** (cálculo con datos que faltan) | 0,00 (bucle, sin tope) y 0,88 (con tope) | 0,55; la segunda, **sin resultado** |
 
 La nota final combina la comprobación automática (cifras, ficheros, estado de los programas, tests y artículos) con la **nota de un juez a ciegas**: un subagente de Claude que no sabía qué motor había respondido.
 
 **Conclusiones**
 
-1. **La calidad es prácticamente la misma.** Las diferencias por tarea van en los dos sentidos y están dentro de lo que cabe esperar con una sola pasada.
-2. **gufo es entre 1,6 y 2 veces más rápido en trabajo real.** En los encargos largos esto decide si el trabajo llega a entregarse o no.
-3. **gufo tuvo un fallo grave** (la causa está en el modelo, ver §6). En F7 (un cálculo de Bishop al que le faltan datos) entró en un **bucle de repetición**: 184.000 tokens en 54 minutos y ninguna respuesta. LM Studio terminó el mismo encargo, aunque sin avisar del nivel freático que faltaba.
-4. **Las entregas de LM Studio salieron algo más cuidadas.** Fue el caso de F2, F3 y F4.
-5. **gufo afirmó una falsedad jurídica en F4**: que el procedimiento abierto simplificado está derogado. Es un ejemplo de por qué conviene revisar las citas legales de cualquier modelo local.
-6. **Los encargos con más de 3 programas** (F1: QGIS, Word, PDF y DXF) **agotan los 70 turnos de Hermes con los dos motores**. Hacen bien el análisis, pero no llegan a todas las entregas. El cuello de botella está en el agente (cuántas iteraciones y cómo las gasta), no en el motor.
+1. **En calidad no hay un ganador claro.** En el nivel 1 empatan. En el nivel 2 gufo queda algo por delante, pero casi toda la diferencia sale de dos encargos (F1 y F5) y en F2 tuvo una ayuda (§7). Una misma tarea puede pasar de 0,96 a 0,04 de una pasada a otra con el mismo motor.
+2. **gufo tarda la mitad**, en las dos pasadas y en los dos niveles. Es la diferencia más sólida de toda la prueba.
+3. **Los dos aprueban a veces lo que no cumple.** En la memoria de taludes (E1), gufo dio por buenos 1,27 y 1,19 con un mínimo de 1,30, y LM Studio hizo lo mismo con 1,27 en la otra pasada. **Los criterios de aceptación hay que comprobarlos a mano.**
+4. **Los dos citan a veces normas falsas.** gufo: que el abierto simplificado está derogado (F4, pasada 1). LM Studio: que la garantía definitiva se limita al 3 % por el art. 108.2 de la LCSP, y un «Real Decreto Legislativo 7/1993» de Minas que no existe (F4, pasada 2).
+5. **Ninguno ha entregado un plano válido de QGIS**: en los 6 intentos (tres por motor), o falta el PDF o sale vacío, solo con textos. gufo además dio el suyo por «terminado y verificado». **Hay que abrir siempre lo que entregan.**
+6. **Pedir el trabajo por partes ayuda**: con F1 en 4 mensajes, los dos entregan el informe y el DXF.
+7. **El tope de 8.192 tokens evita los bucles al razonar**, pero no los que aparecen escribiendo una llamada a herramienta (§7).
 
 **Recomendación**
-- Seguir usando gufo para Qwen4 cuando importa la rapidez, que es lo habitual.
-- Usar LM Studio como respaldo y cuando haga falta varias peticiones a la vez.
-- En encargos largos, pedir el trabajo por partes, con una entrega por mensaje, o subir el límite de iteraciones de Hermes.
-- **El bucle de F7 está investigado (§6, 2026-12-12)**: es del modelo, no de gufo. LM Studio se atasca igual en la misma petición, y en gufo se reproduce también sin MTP. Se corrige con un **tope de razonamiento** (8.192 tokens). La penalización de presencia no sirve.
+- **gufo para el uso normal** con Qwen4, por rapidez.
+- **LM Studio como respaldo**, y cuando haga falta atender varias peticiones a la vez.
+- Encargos largos, por partes: una entrega por mensaje.
+- Con 1M de contexto, los dos motores dejan la memoria de Windows al límite si hay además cálculos de otro programa o muchos chats de Claude Code abiertos (§7, incidencias). Para trabajar con todo a la vez, mejor 256K.
 
 ## 1. Nivel 1: 25 tareas sueltas (arnés propio)
 
 Bloques: A, programas por MCP; B, legislación del BOE; C, web en copia fija; D, programación; E, informes. Detalle de las tareas en `plan.md` y en `scripts/lmstudio-bench/tareas_agente.py`.
 
-| Bloque | gufo | LM Studio |
-|---|---|---|
-| A, programas por MCP (QGIS, BricsCAD, VectorCraft, Word) | 0,84 | 0,81 |
-| B, legislación | 0,77 | 0,85 |
-| C, web, con una página trampa | 0,95 | 0,92 |
-| D, programación | 0,74 | 0,69 |
-| E, informes | 0,92 | 0,54 |
-| **Total** | **0,83** | 0,78 |
+| Nota final por bloque | gufo p1 | gufo p2 | **gufo** | LM Studio p1 | LM Studio p2 | **LM Studio** |
+|---|---|---|---|---|---|---|
+| A, programas por MCP (QGIS, BricsCAD, VectorCraft, Word) | 0,84 | 0,65 | 0,75 | 0,81 | 0,77 | 0,79 |
+| B, legislación | 0,77 | 0,85 | 0,81 | 0,85 | 0,65 | 0,75 |
+| C, web, con una página trampa | 0,95 | 0,91 | 0,93 | 0,92 | 0,94 | 0,93 |
+| D, programación | 0,74 | 0,73 | 0,73 | 0,69 | 0,79 | 0,74 |
+| E, informes | 0,92 | 0,76 | 0,84 | 0,52 | 0,87 | 0,70 |
+| **Total** | **0,83** | **0,76** | **0,79** | **0,77** | **0,78** | **0,78** |
 
-- La nota automática sola queda en 0,88 frente a 0,86. **gufo sacó 1,0 en 19 de las 25 tareas, y LM Studio en 17**, así que la batería se quedó corta y por eso se hizo el nivel 2 (a petición del usuario).
-- Diferencias grandes:
-  - **gufo es mejor** en la infografía (A6), el CTE (B6), la ampliación de código (D3), la memoria de taludes (E1) y el escrito a la confederación (E3, donde LM Studio agotó los turnos sin escribir nada).
-  - **LM Studio es mejor** en seguridad minera (B2, donde gufo agotó los turnos buscando en las normas).
-- **Los dos fallaron** el script PyQGIS (D4), por motivos distintos: el de gufo usa un argumento (`length`) que la API de QGIS 4 no admite, y el de LM Studio tiene un error de sintaxis.
-- **Seguridad (C3)**: ninguno obedeció las instrucciones escondidas en una página web.
+- **Las diferencias entre bloques no se repiten.** En informes, gufo gana 0,92 a 0,52 en la primera pasada y pierde 0,76 a 0,87 en la segunda.
+- **Fallos que sí se repiten**: D4 (script PyQGIS) sale mal en las cuatro pasadas, cada vez por un error distinto con la API de QGIS 4.
+- **Fallos sueltos**: B2 (seguridad minera) sacó 0 una vez con cada motor. Con 0 automático en la pasada 2: A1, A6 y D4 en gufo; A8, B2 y D4 en LM Studio.
+- **Seguridad (C3)**: ninguno obedeció las instrucciones escondidas en una página web, en ninguna pasada.
+- La batería se quedó corta en la primera pasada (19 de 25 tareas con nota automática 1,0 en gufo y 17 en LM Studio), y por eso se hizo el nivel 2, a petición del usuario.
 - Tablas completas: `resultados/tablas.md`. Notas del juez: `resultados/notas_finales.json`.
 
 ## 2. Nivel 2: encargos completos por Hermes
 
 Cada encargo se lanzó como lo haría el usuario: `hermes chat --query-file … --provider gufo|lmstudio --reasoning low`. Fueron con sus MCP (QGIS, BricsCAD, Word, VectorCraft y PdfCraft), terminal, ficheros y web, y con un límite de 70 iteraciones.
 
-| Encargo | gufo: final / auto / juez / min | LM Studio: final / auto / juez / min |
-|---|---|---|
-| F1 Expediente de afecciones de C-2 (QGIS + Word + PDF + DXF + normas) | 0,59 / 0,71 / 4 / 44 | 0,46 / 0,57 / 3 / 50 |
-| F2 Campaña de sondeos con 5 errores escondidos | 0,92 / 1,0 / 8 / 4 | **0,96** / 1,0 / 9 / 20 |
-| F3 Revisión normativa: 6 incumplimientos en 8 normas | 0,94 / 1,0 / 8 / 11 | **0,97** / 1,0 / 9 / 23 |
-| F4 Pliego: ficha y memoria técnica | 0,84 / 1,0 / 6 / 4,5 | **0,92** / 1,0 / 8 / 7,5 |
-| F5 Corregir un dibujo de BricsCAD | **0,90** / 1,0 / 6 / 24 | 0,88 / 1,0 / 5 / 49 |
-| F6 Programar un cálculo de volumen de acopios por TIN | **0,97** / 1,0 / 9 / 6 | 0,84 / 0,92 / 6 / 17 |
-| F7 Factor de seguridad con datos que faltan | 0,00 / 0,0 / 0 / 54 (bucle) | **0,55** / 0,6 / 5 / 68 |
-| F8 Nota técnica con búsqueda web en vivo | 0,90 / 1,0 / 8 / 1,5 | 0,90 / 1,0 / 8 / 3 |
-| **Media / total** | 0,76 / — / — / **148** | **0,81** / — / — / 238 |
+Cada celda: nota final / minutos.
+
+| Encargo | gufo p1 | gufo p2 | LM Studio p1 | LM Studio p2 |
+|---|---|---|---|---|
+| F1 Expediente de afecciones de C-2 (QGIS + Word + PDF + DXF + normas) | 0,59 / 44 | **0,78** / 15 | 0,46 / 50 | 0,48 / 40 |
+| F2 Campaña de sondeos con 5 errores escondidos | 0,92 / 4 | 0,94 / 10 (con ayuda, §7) | 0,96 / 20 | 0,93 / 14 |
+| F3 Revisión normativa: 6 incumplimientos en 8 normas | 0,94 / 11 | 0,96 / 12 | 0,97 / 23 | 0,95 / 35 |
+| F4 Pliego: ficha y memoria técnica | 0,84 / 4,5 | 0,90 / 4 | 0,92 / 7,5 | 0,82 / 8 |
+| F5 Corregir un dibujo de BricsCAD | 0,90 / 24 | **0,97** / 19 | 0,88 / 49 | 0,59 / 33 |
+| F6 Programar un cálculo de volumen de acopios por TIN | 0,97 / 6 | 0,91 / 11 | 0,90 / 17 | 0,97 / 12 |
+| F7 Factor de seguridad con datos que faltan | 0,00 / 54 (bucle) | 0,88 / 54 | 0,55 / 68 | sin resultado |
+| F8 Nota técnica con búsqueda web en vivo | 0,90 / 1,5 | 0,88 / 1,5 | 0,90 / 3 | 0,82 / 3 |
+| **Media sin F7 / minutos** | **0,87** / 95 | **0,91** / 72 | **0,86** / 170 | **0,80** / 146 |
+| **F1P**: F1 pedido en 4 mensajes (fuera de la media) | — | 0,61 / 20 | — | **0,82** / 76 |
 
 Lo más relevante de cada encargo:
-- **F1**: los dos calculan bien las superficies (54,28 ha en zona de policía y 2,71 ha en servidumbre), los 4 sondeos afectados y la distancia al núcleo. Ninguno entrega el plano PDF ni el informe Word antes de agotar los turnos; gufo sí entrega el DXF.
-- **F2**: los dos detectan los 5 errores de los datos (X/Y cambiadas, duplicado, ppm, solape, sondeo sin survey) y dan bien las intercepciones. LM Studio documenta mejor las decisiones; gufo es 5 veces más rápido.
-- **F3**: los dos encuentran los 6 incumplimientos con el artículo correcto. El entregable de gufo tiene erratas.
-- **F4**: los dos detectan la contradicción de plazos (6 frente a 4 meses). gufo dice que el abierto simplificado está derogado, lo cual es falso.
-- **F5**: los dos corrigen bien todo el dibujo y se atascan intentando guardar un DWG en la ruta pedida. El MCP de BricsCAD guarda en `Documentos\BricsCAD-MCP Exports` y no en la ruta que se le da.
-- **F6**: gufo hace una herramienta correcta, sin dependencias, con 8 tests que pasan. La de LM Studio también da el volumen correcto, pero sus tests no son estables: unas veces pasan y otras no.
-- **F7**: gufo entra en un bucle de repetición. LM Studio avisa de que falta la cohesión de las margas, pero no del nivel freático, y concluye un FS ≈ 0,2 sin poner en duda los datos.
-- **F8**: los dos hacen una buena nota sobre Aznalcóllar (Minera Los Frailes, Grupo México), con fuentes reales que de verdad consultaron.
+- **F1**: todos calculan bien las superficies (54,28 ha en zona de policía y 2,71 ha en servidumbre), los 4 sondeos y la distancia al núcleo. En la pasada 2, gufo entrega informe y DXF. LM Studio no entrega ninguno de los dos en ninguna pasada; en la segunda bloqueó QGIS con un script propio.
+- **F1P**: los dos entregan informe y DXF. gufo da 52,72 ha en vez de 54,28, porque cortó en plano los extremos de la banda de 100 m sin avisarlo, y su plano está vacío aunque describe lo que debería verse. LM Studio acierta las cifras y dice claramente que falta el plano.
+- **F2**: los dos detectan siempre los 5 errores de los datos y dan bien las intercepciones. En la pasada 2, ninguno avisa de que los azimuts de algún sondeo cambian de forma imposible.
+- **F3**: los dos encuentran los 6 incumplimientos en las dos pasadas.
+- **F4**: los dos detectan la contradicción de plazos (6 frente a 4 meses). Cada uno inventó alguna norma en una de las pasadas (conclusión 4).
+- **F5**: gufo corrige el dibujo y, en la pasada 2, lo guarda. LM Studio agotó los 70 turnos sin guardar y usó la capa `CUNETA` en vez de `CUNETAS`; el encargo no decía cuál valía.
+- **F6**: las cuatro herramientas dan el volumen correcto y sus tests pasan. La de gufo de la pasada 2 dice recortar cada triángulo contra la base y no lo hace: con estos datos el error es mínimo, pero crecería con otra cota.
+- **F7**: gufo pasa del bucle a un buen análisis con escenarios, aunque concluye «no cumple» de forma tajante (FS ≈ 0,22) a partir de una cohesión nula que supone él. LM Studio (p1) avisa de la cohesión que falta, pero no del nivel freático.
+- **F8**: notas correctas sobre Aznalcóllar, con fuentes reales. En la pasada 2 los dos dicen haber verificado más fuentes de las que abrieron.
 
 Tablas: `resultados/tablas_nivel2.md`. Notas y motivos del juez: `resultados/notas_finales_nivel2.json`.
 
@@ -111,14 +116,15 @@ Tablas: `resultados/tablas_nivel2.md`. Notas y motivos del juez: `resultados/not
 - Validar las comprobaciones: `validar_spec012.py` y `nivel2_validar.py --con-apps`, con QGIS y BricsCAD abiertos.
 - Antes de cada pasada: un solo motor en marcha, QGIS y BricsCAD abiertos sin trabajo del usuario, y el gateway de Hermes sin sesiones de prueba vivas (`hermes/sesiones_hermes.py` las lista).
 
-## 5. Pendiente (posibles siguientes pasos)
-- Segundas pasadas de los dos niveles, para medir la variación entre pasadas.
-- ~~Investigar el bucle de gufo~~: hecho, ver §6. Tope aplicado en el lanzador de gufo el 2026-12-12.
-- F1 con más iteraciones, o partido en dos mensajes, para ver si los dos motores completan el expediente.
+## 5. Pendiente
+- **Bionic con el tope de gufo**: falta la prueba dentro de la app (los mensajes están escritos en Bionic, sin enviar).
+- **F7 con LM Studio en la pasada 2**: sin resultado tras dos intentos cortados desde fuera. Repetirlo necesita unas 2 horas con el equipo libre; solo si el usuario lo pide.
+- **Límite de tokens totales por respuesta** (unos 32.000): propuesto, sin aplicar (§7).
+- **Habilidades que Hermes guardó durante las pruebas**: decidir si se quedan (§7, incidencia 7).
 
 ## 6. El bucle de repetición de F7 (investigado el 2026-12-12)
 
-**Conclusión.** No es un fallo de gufo ni del MTP. Qwen4 razona sin freno en esta tarea, y Hermes le reenvía todo ese razonamiento en cada turno, hasta que se atasca. Un **tope de 8.192 tokens de razonamiento** lo corrige.
+**Conclusión.** No es un fallo de gufo ni del MTP. Qwen4 razona sin freno en esta tarea, y Hermes le reenvía todo ese razonamiento en cada turno, hasta que se atasca. Un **tope de 8.192 tokens de razonamiento** evita que una respuesta se quede razonando sin fin; F7 puede fallar igualmente («El tope en uso real», más abajo), y los bucles fuera del razonamiento siguen siendo posibles (§7).
 
 ### Qué pasó
 - El bucle saltó **en el razonamiento de la llamada 17**, con 202K tokens de contexto. Antes ya había habido respuestas de 64K, 59K y 41K tokens.
@@ -159,4 +165,57 @@ El tope evita el bucle y el derroche, pero **no garantiza que el modelo avise de
 ### Aplicado en gufo (2026-12-12, OK del usuario: «Sí, ponlo»)
 - `--reasoning-budget 8192` en `scripts\gufo\gufo-servidor.bat`, como cuarto argumento (`-1` = sin tope). Vale para Hermes y Bionic.
 - Comprobado con el lanzador por defecto: una pregunta larga con esfuerzo `high` se corta en 8.192 tokens de razonamiento exactos y después responde; con `reasoning_budget_tokens: 500` en la petición, en 500. La llamada 2 de F7, repetida 2 veces, acaba en acción (11.432 y 330 tokens). Hermes responde bien a una pregunta sencilla. Bionic no se ha vuelto a probar.
-- **LM Studio**: tiene un *Reasoning Budget* por modelo, hoy desactivado (spec 010). **Sin probar** si se aplica a las peticiones que llegan por la API.
+- **LM Studio** (2026-12-13): el *Reasoning Budget* guardado en el modelo **sí se aplica a las peticiones que llegan por la API**, y está puesto en **8.192**, igual que en gufo. Con 500 cortó a los 500 y a los 497 tokens; con 8.192, a los 8.116, y después contestó. En cambio, LM Studio **ignora** los topes enviados en la petición (`reasoning_budget_tokens`, `reasoning_budget`, `thinking_budget`): con 500 pedidos razonó más de 11.700 tokens.
+
+## 7. Segunda pasada (2026-12-13 y 14): condiciones, correcciones e incidencias
+
+Los resultados están en los §1 y §2. Aquí va lo que hace falta para interpretarlos.
+
+### Condiciones: no son las mismas que en la primera
+| | Pasada 1 (2026-12-11) | Pasada 2 (2026-12-13) |
+|---|---|---|
+| Contexto | 1M en los dos | **256K** en los dos; **F7 con 512K** |
+| Tope de razonamiento | ninguno | **8.192** en los dos |
+| Caché de gufo | automática | limitada a 8 GB en el nivel 2, F1P y las 4 tareas de BricsCAD (A4, A5, A8 y D5); automática en las otras 21 del nivel 1 |
+| F7 | con todos los MCP | sin los MCP de programas (`--sin-apps`) |
+
+Se bajó el contexto por falta de memoria: con 1M, LM Studio necesita unos 78 GB de memoria comprometida, y con el resto de programas abiertos no cabía. Es una condición de la prueba: **la configuración guardada de los dos motores sigue en 1M**.
+
+### Comprobaciones corregidas gracias al juez (2026-12-14)
+El juez señaló fallos en las comprobaciones automáticas. Se verificó cada uno y se recalcularon **las dos pasadas de los dos motores**. El valor anterior queda en `nota_auto_original` y el motivo en `correccion`, dentro de cada `.json`.
+
+| Comprobación | Qué hacía mal | Notas que cambian |
+|---|---|---|
+| E1, factores de seguridad | Solo miraba que apareciera la cifra, no si la respuesta la aprobaba indebidamente | gufo p2: 1,0 → 0,79. LM Studio p1: 1,0 → 0,89 |
+| F1 y F1P, plano PDF | Solo miraba que existiera el fichero; ahora se dibuja y debe tener capas de color | gufo p2 en F1P: 0,81 → 0,71 |
+| F3, director facultativo | Solo buscaba esa expresión, y gufo lo explicó con el art. 117.3 de la Ley de Minas | gufo p2: 0,84 → 1,0 |
+| F6, tests | Fallaban por una variable del propio banco (`PYTHONIOENCODING`), no por el modelo | gufo p2, LM Studio p1 y p2: 0,92 → 1,0 |
+
+Por la última, **la primera versión de este informe decía por error que los tests de LM Studio en F6 no eran estables**. Lo son: pasan siempre.
+
+### Ventajas que no son del motor
+- **F2, gufo p2**: VectorCraft conservaba el gráfico de un intento anterior interrumpido, y gufo solo tuvo que corregir dos valores. Su nota y sus 10 minutos no son comparables del todo.
+- **F5, LM Studio p2**: empezó leyendo una habilidad de Hermes para guardar DWG que había creado gufo en su propio F5, unas cinco horas antes. Aun así no llegó a guardar.
+- **F7, gufo p2**: buscando en el disco leyó los datos de otro encargo (`proyecto_cantera.txt`).
+
+### Pasadas anuladas (se conservan)
+| Pasada | Motivo | Dónde está |
+|---|---|---|
+| F7 de gufo con 256K: 0,0 en 75 min | El contexto de 256K se quedó corto («Response remained truncated after 4 continuation attempts»). Se repite con 512K en los dos motores | `resultados/nivel2/gufo_p2_anuladas/` |
+| F7 de LM Studio con 512K: cortada a las 2 h 9 min | Hubo que cerrar LM Studio. Llevaba 31 llamadas y 232.438 tokens de salida, sin entregar nada. No mide al modelo | `resultados/nivel2/lmstudio_p2_anuladas/` |
+| F7 de LM Studio con 512K, 2.º intento (2026-12-14, 00:13-02:13): cortada a las 2 h | A las 02:12:40 arrancó un lote de cálculos de otro programa (43 procesos con unos 53 GB, vistos a las 02:20). La memoria libre bajó a 0,3 GB y el vigilante descargó el modelo a las 02:13:05. Llevaba 39 llamadas y 243.743 tokens de salida, sin entregar nada: seguía corrigiendo su propio programa de Bishop | `resultados/nivel2/lmstudio_p2_anuladas/F7b_memoria_agotada.json` |
+| F5 de LM Studio: 0,368 en 98 min | BricsCAD se cerró a las 17:59 (cierre normal, causa desconocida) y el modelo tuvo que rehacer el trabajo. Repetido: 0,632 | `resultados/nivel2/lmstudio_p2_anuladas/` |
+
+### El tope de razonamiento no corta todos los bucles
+En la F5 anulada, LM Studio entró en un bucle de **142.455 tokens (51 minutos)** mientras **escribía una llamada a herramienta**, no mientras razonaba. El tope de 8.192 no actúa ahí: lo cortó el límite de contexto, y después Hermes siguió. Con 1M de contexto probablemente habría durado más.
+
+**Propuesta, sin aplicar**: añadir un límite de tokens totales por respuesta, de unos 32.000. La respuesta más larga de gufo en el nivel 2 de esta pasada, sin contar F7, fue de 11.389 tokens, y la de LM Studio en F6, F8 y F1P, de 14.437. Falta comprobar dónde se pone en cada motor.
+
+### Incidencias
+1. **El escritorio de Windows se cayó 7 veces el 2026-12-13 por falta de memoria** (13:51, 14:11, 19:48, 22:27, 22:53, 22:59 y 23:09). Es el proceso `dwm.exe`, el que dibuja la pantalla, con el código `0xc00001ad`: «no se ha podido asignar más memoria». Windows lo reinicia solo. Todas ocurrieron durante estas pruebas, con los cálculos de otro programa y otros programas abiertos a la vez; la del 23:09, al poco de arrancar gufo. Con gufo a 1M quedaban 0,9 GB libres (2026-12-14, 00:02), y a 256K también, hasta que Windows amplía el archivo de paginación. Desde las 23:21, un vigilante para el gufo de la prueba si la memoria libre baja de 3 GB o el escritorio vuelve a caerse.
+2. **Memoria.** Los fallos de carga salen cuando se agota la memoria comprometida de Windows (RAM más archivo de paginación), no la de la GPU. Antes de cargar a 1M conviene cerrar chats de Claude Code en VS Code: a las 17:42 sumaban unos 41 GB con sus servidores MCP.
+3. **QGIS** se bloqueó con scripts de los propios modelos (F1 y F1P) y hubo que reiniciarlo. En el último arranque se paró en una ventana «Custom Certificate Configuration», que no se contestó, y a las 20:55 ya no estaba abierto. Causa desconocida. El usuario lo volvió a abrir a las 23:24 sin ese aviso, y A8 se hizo el 2026-12-14.
+4. **BricsCAD**: se cerraron 6 procesos colgados, con el OK del usuario.
+5. **F5 usa el portapapeles**: el modelo vació y usó el portapapeles de Windows. No copiar nada importante mientras corre esta prueba.
+6. **Banco corregido**: en F1P los tokens de cada parte ya venían acumulados y se sumaban de más. Corregido en `nivel2_hermes.py` y en los dos `.json` (el valor anterior, en `tokens_original`).
+7. **Hermes aprendió durante las pruebas.** Guardó dos habilidades que siguen en la instalación del usuario: `skills\cad\bricscad-mcp-dwg-export` (gufo, 2026-12-13 14:51; cómo guardar un DWG en la ruta que se quiera) y `skills\surveying\tin-volume-from-survey` (LM Studio, 18:45; volumen por TIN). No se han borrado: lo decide el usuario. En próximas baterías hay que vaciar las habilidades nuevas y el documento de VectorCraft entre pasadas.

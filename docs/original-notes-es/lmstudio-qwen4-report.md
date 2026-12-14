@@ -196,7 +196,7 @@ Medido con esta configuración exacta (`f10_final`): carga en 27 s; 46,7 GB de G
 | Min P | **Desactivado** (0) |
 | Repeat Penalty | **Desactivado** |
 | Presence Penalty | Desactivado |
-| Reasoning Budget | **Desactivado** (el esfuerzo se fija en cada app; ver abajo) |
+| Reasoning Budget | Desactivado en esta spec; **8.192 desde el 2026-12-13** (spec 012, informe §6). El esfuerzo se fija en cada app; ver abajo |
 | Context Overflow | Truncate Middle (por defecto) |
 
 ### Qwen4 35B A3B Q8_0 (alternativa, también guardada)

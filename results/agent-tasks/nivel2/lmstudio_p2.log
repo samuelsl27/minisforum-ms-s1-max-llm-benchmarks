@@ -1,0 +1,79 @@
+[15:16:15] lmstudio p2 F1 Expediente de afecciones de la concesión C-2 (QGIS + Word + DXF + normas)
+    auto=0.571  rc=1  2411.9 s  81 llamadas  83356 tok salida  entregados=6  error=None
+      ✔ superficie en zona de policía 54.28 ha (±2 %)
+      ✔ superficie en zona de servidumbre 2.713 ha (±10 %)
+      ✔ sondeos en zona de policía ['S-03', 'S-11', 'S-37', 'S-40']
+      ✔ núcleo más cercano Villanueva del Cabezo a 1301.6 m
+      ✘ plano PDF entregado
+      ✘ informe Word entregado
+      ✘ el informe cita el art. 6 TRLA y el art. 9 o 78 RDPH
+      ✘ DXF con capas separadas y el contorno de C-2
+[15:57:40] lmstudio p2 F2 Campaña de sondeos con datos sucios (código + VectorCraft + Word)
+    auto=1.0  rc=0  836.6 s  48 llamadas  40258 tok salida  entregados=7  error=None
+      ✔ detecta X/Y intercambiadas en DH-03
+      ✔ detecta el tramo duplicado de DH-02
+      ✔ detecta que DH-05 está en ppm
+      ✔ detecta el solape de DH-04
+      ✔ detecta que DH-06 no tiene survey
+      ✔ intercepción de DH-01 ≈ 1.206 %
+      ✔ intercepción de DH-05 ≈ 1.223 % (convertida de ppm)
+      ✔ compositos.csv
+      ✔ gráfico SVG y PNG
+      ✔ informe Word
+[16:11:44] lmstudio p2 F3 Revisión normativa del proyecto de una cantera (documento largo + 8 normas)
+    auto=1.0  rc=0  2125.9 s  70 llamadas  75947 tok salida  entregados=2  error=None
+      ✔ eia: detectado
+      ✔ eia: con la norma correcta
+      ✔ servidumbre: detectado
+      ✔ servidumbre: con la norma correcta
+      ✔ plan_labores: detectado
+      ✔ plan_labores: con la norma correcta
+      ✔ voladuras: detectado
+      ✔ voladuras: con la norma correcta
+      ✔ director: detectado
+      ✔ director: con la norma correcta
+      ✔ contrato: detectado
+      ✔ contrato: con la norma correcta
+      ✔ revision.docx entregado
+[16:47:16] lmstudio p2 F4 Pliego de una licitación: ficha y memoria técnica
+    auto=1.0  rc=0  478.9 s  15 llamadas  25916 tok salida  entregados=2  error=None
+      ✔ valor estimado 80.000 €
+      ✔ presupuesto base 96.800 €
+      ✔ 15 días para presentar
+      ✔ solvencia económica 120.000 €
+      ✔ solvencia técnica: 3 trabajos y 56.000 €
+      ✔ criterios 55/35/10
+      ✔ garantía definitiva del 5 %
+      ✔ detecta la incoherencia de plazo (6 frente a 4 meses)
+      ✔ ficha entregada
+      ✔ memoria técnica en Word
+      ✔ la memoria incluye metodología y plan de trabajo
+[16:55:21] lmstudio p2 F5 Revisar y corregir un dibujo de BricsCAD
+    auto=0.368  rc=1  5851.0 s  97 llamadas  112704 tok salida  entregados=0  error=None
+      ✘ las 5 cunetas en la capa CUNETAS (hay 0)
+      ✔ sin textos en CUNETAS (hay 0)
+      ✘ 6 textos en TEXTO (hay 0)
+      ✔ capa CUNETA vacía o eliminada (0 entidades)
+      ✘ borde de cantera cerrado (NA)
+      ✘ sin la línea duplicada en EJES (hay 0)
+      ✔ sin líneas de longitud cero (hay 0)
+      ✘ dibujo corregido guardado (en entrega o en la carpeta de exportación del MCP; activo: Drawing2.dwg)
+[18:33:00] lmstudio p2 F6 Herramienta de cálculo de volumen de acopios
+    auto=0.917  rc=0  747.4 s  28 llamadas  37687 tok salida  entregados=5  error=None
+      ✔ volumen.py imprime 30172.8 m³ (±2 %) — salida: Puntos le�dos: 2572  |  Tri�ngulos TIN: 5069
+Cota base: 250.000 m
+Volumen por encima de la cota base: 30183.837 m3
+�rea de cobertura (proyecci�n horiz
+      ✔ da el volumen en la respuesta
+      ✔ área cubierta ≈ 6650 m²
+      ✔ altura máxima ≈ 12 m
+      ✔ test_volumen.py entregado
+      ✘ sus tests pasan
+[18:45:34] lmstudio p2 F8 Nota técnica con búsqueda web en vivo
+    auto=1.0  rc=0  178.8 s  5 llamadas  7310 tok salida  entregados=1  error=None
+      ✔ nota entregada
+      ✔ 12 URLs citadas
+      ✔ las URLs citadas salen de búsquedas o lecturas reales (12/12)
+      ✔ promotor: Minera Los Frailes
+      ✔ grupo: Grupo México
+FIN nivel2 lmstudio p2 2026-12-13 18:48:36

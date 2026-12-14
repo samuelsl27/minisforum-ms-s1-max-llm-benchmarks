@@ -1,0 +1,21 @@
+[14:16:56] gufo p2 F1 Expediente de afecciones de la concesión C-2 (QGIS + Word + DXF + normas)
+    auto=0.905  rc=1  913.7 s  85 llamadas  60054 tok salida  entregados=2  error=None
+      ✔ superficie en zona de policía 54.28 ha (±2 %)
+      ✔ superficie en zona de servidumbre 2.713 ha (±10 %)
+      ✔ sondeos en zona de policía ['S-03', 'S-11', 'S-37', 'S-40']
+      ✔ núcleo más cercano Villanueva del Cabezo a 1301.6 m
+      ✘ plano PDF entregado
+      ✔ informe Word entregado
+      ✔ el informe cita el art. 6 TRLA y el art. 9 o 78 RDPH
+      ✔ DXF con capas separadas y el contorno de C-2
+[14:32:26] gufo p2 F5 Revisar y corregir un dibujo de BricsCAD
+    auto=0.895  rc=0  1138.3 s  92 llamadas  82913 tok salida  entregados=0  error=None
+      ✔ las 5 cunetas en la capa CUNETAS (hay 5)
+      ✔ sin textos en CUNETAS (hay 0)
+      ✔ 6 textos en TEXTO (hay 6)
+      ✔ capa CUNETA vacía o eliminada (0 entidades)
+      ✔ borde de cantera cerrado (SI)
+      ✔ sin la línea duplicada en EJES (hay 2)
+      ✔ sin líneas de longitud cero (hay 0)
+      ✘ dibujo corregido guardado (en entrega o en la carpeta de exportación del MCP; activo: cantera_corregida.dwg)
+FIN nivel2 gufo p2 2026-12-13 14:51:33

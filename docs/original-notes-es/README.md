@@ -5,7 +5,7 @@ The detailed reports as they were written during the tests, in Spanish. Only pat
 "Spec 010", "spec 011" and "spec 012" are the internal names of the test campaigns:
 - **spec 010**: Qwen4 35B A3B in LM Studio (runtimes, load settings, context, models, sampling), 2026-12-10;
 - **spec 011**: gufo built from source and compared with LM Studio, 2026-12-11;
-- **spec 012**: real agent work, gufo vs LM Studio, and the reasoning loop, 2026-12-11 and 2026-12-12.
+- **spec 012**: real agent work, gufo vs LM Studio, and the reasoning loop, 2026-12-11 to 2026-12-14.
 
 | File | Content |
 |---|---|

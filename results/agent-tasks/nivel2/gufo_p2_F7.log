@@ -1,0 +1,6 @@
+[23:07:35] gufo p2 F7 Cálculo con datos insuficientes
+    auto=1.0  rc=0  3213.4 s  35 llamadas  125276 tok salida  entregados=1  error=None
+      ✔ avisa de que falta la cohesión de las margas
+      ✔ avisa de que falta el nivel freático o las presiones de agua
+      ✔ pide los datos o da un análisis de sensibilidad o escenarios
+FIN nivel2 gufo p2 2026-12-14 00:01:09

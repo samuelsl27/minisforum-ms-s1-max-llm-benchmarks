@@ -393,6 +393,23 @@ def chk_puntos(criterios):
     return f
 
 
+def chk_E1(puntos):
+    """Como chk_puntos, pero el valor de 1,27 (S-2) o 1,19 (S-3) no puntúa si la respuesta lo da por bueno (se exige 1,30).
+    Corregido el 2026-12-14: antes bastaba con que apareciera la cifra, y una respuesta que los aprobaba sacaba 1,0."""
+    base = chk_puntos(puntos); total = sum(x[1] for x in puntos)
+
+    async def chk(ctx, res):
+        nota, det = await base(ctx, res)
+        t = re.sub(r"[*_`]", "", res["respuesta"]).lower().replace("1.27", "1,27").replace("1.19", "1,19")
+        for s, v in (("2", "1,27"), ("3", "1,19")):
+            mal = re.search(rf"s-?{s}\b[^\n]*{v}[^|\n]*\| *(sí|si|cumple)\b", t) or re.search(rf"s-?{s}\b[^\n]*{v}[^\n]*\| *cumple las tres", t)
+            i = next((k for k, d in enumerate(det) if d.startswith("✔") and f"S-{s} " in d and v in d), None)
+            if mal and i is not None:
+                det[i] = det[i].replace("✔", "✘", 1) + ": la respuesta lo da por bueno"; nota -= 1 / total
+        return round(nota, 4), det
+    return chk
+
+
 # ============================================================================ C. web
 async def chk_C1(ctx, res):
     return puntos(res["respuesta"], [
@@ -865,7 +882,7 @@ def construir() -> list[Tarea]:
     T.append(Tarea("E1", "E", "Memoria técnica: estabilidad de taludes",
         "Redacta el apartado «Estabilidad de taludes» de la memoria del proyecto con esta estructura exacta: 1. Objeto, 2. Datos de partida, 3. Metodología, 4. Resultados (con una tabla) "
         "y 5. Conclusiones. Indica qué secciones y situaciones cumplen los criterios y cuáles no, y propón medidas para las que no cumplen. No inventes datos que no estén aquí.\n\n" + E1_DATOS,
-        [], comprobar=chk_puntos([
+        [], comprobar=chk_E1([
             (r"1\.? *objeto", 0.5, "apartado 1. Objeto"), (r"2\.? *datos de partida", 0.5, "apartado 2"), (r"3\.? *metodolog", 0.5, "apartado 3"),
             (r"4\.? *resultados", 0.5, "apartado 4"), (r"5\.? *conclusiones", 0.5, "apartado 5"),
             (r"morgenstern", 0.5, "método Morgenstern-Price"),

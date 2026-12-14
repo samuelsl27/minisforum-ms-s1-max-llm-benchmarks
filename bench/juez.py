@@ -8,10 +8,11 @@ python juez.py combinar
        desvela, combina con la nota automática y escribe resultados/tablas.md y notas_finales.json
 """
 from __future__ import annotations
-import json, pathlib, random, re, shutil, statistics, sys
+import json, os, pathlib, random, re, shutil, statistics, sys
 
 RES = pathlib.Path(__file__).resolve().parent.parent / "results" / "agent-tasks"
-J = RES / "juez"
+TANDA = os.environ.get("TANDA", "")  # p. ej. TANDA=_p2: carpetas juez_p2 y juez_nivel2_p2; combinar une todas las tandas
+J = RES / f"juez{TANDA}"
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
 
 
@@ -35,6 +36,14 @@ def _resumen_llamadas(reg: dict, ejec: list[str]) -> str:
     if len(reg.get("llamadas", [])) > 60:
         out.append(f"- … y {len(reg['llamadas']) - 60} llamadas más")
     return _limpiar("\n".join(out) or "(ninguna)", ejec)
+
+
+def _tandas(base: str):
+    """(notas del juez, id, etiqueta -> ejecución) de todas las tandas: juez, juez_p2..."""
+    for d in sorted(p for p in RES.glob(base + "*") if re.fullmatch(base + r"(_p\d+)?", p.name) and (p / "notas_juez.json").exists()):
+        mapa = json.loads((d / "mapa_secreto.json").read_text(encoding="utf-8")); notas = json.loads((d / "notas_juez.json").read_text(encoding="utf-8"))
+        for k, v in mapa.items():
+            yield notas, k, v
 
 
 def preparar(ejecuciones: list[str], semilla=2026):
@@ -89,11 +98,9 @@ def preparar(ejecuciones: list[str], semilla=2026):
 
 def combinar():
     from tareas_agente import POR_ID
-    mapa = json.loads((J / "mapa_secreto.json").read_text(encoding="utf-8"))
-    notas = json.loads((J / "notas_juez.json").read_text(encoding="utf-8"))
-    filas = []
-    for tid, et2e in mapa.items():
-        t = POR_ID[tid]
+    filas = []; mapa = {}
+    for notas, tid, et2e in _tandas("juez"):
+        t = POR_ID[tid]; mapa[tid] = 1
         for et, e in et2e.items():
             r = json.loads((RES / e / f"{tid}.json").read_text(encoding="utf-8"))
             nj = (notas.get(tid, {}).get(et) or {}).get("nota")
@@ -151,7 +158,7 @@ if __name__ == "__main__":
 
 
 # ============================================================================ nivel 2 (encargos por Hermes)
-J2 = RES / "juez_nivel2"
+J2 = RES / f"juez_nivel2{TANDA}"
 
 
 def preparar_n2(ejecuciones: list[str], semilla=2027):
@@ -197,11 +204,9 @@ def preparar_n2(ejecuciones: list[str], semilla=2027):
 
 def combinar_n2():
     from nivel2_encargos import POR_ID as P2
-    mapa = json.loads((J2 / "mapa_secreto.json").read_text(encoding="utf-8"))
-    notas = json.loads((J2 / "notas_juez.json").read_text(encoding="utf-8"))
-    filas = []
-    for eid, et2e in mapa.items():
-        e = P2[eid]
+    filas = []; mapa = {}
+    for notas, eid, et2e in _tandas("juez_nivel2"):
+        e = P2[eid]; mapa[eid] = 1
         for et, ej in et2e.items():
             r = json.loads((RES / "nivel2" / ej / f"{eid}.json").read_text(encoding="utf-8"))
             nj = (notas.get(eid, {}).get(et) or {}).get("nota"); auto = r.get("nota_auto")
@@ -218,16 +223,21 @@ def combinar_n2():
         cel = []
         for m in motores:
             fs = [f for f in filas if f["encargo"] == eid and f["motor"] == m]
+            fs.sort(key=lambda f: f["pasada"])
             if fs:
-                f = fs[0]; cel += [f"{f['final']:.2f}", f"{f['auto']:.2f}" if f["auto"] is not None else "—", f"{f['juez']}" if f["juez"] is not None else "—", f"{f['minutos']}"]
+                def c(k, d):
+                    v = [f[k] for f in fs if f[k] is not None]
+                    return (f"{statistics.mean(v):.{d}f}" + (" (" + " · ".join(f"{x:.{d}f}" for x in v) + ")" if len(v) > 1 else "")) if v else "—"
+                cel += [c("final", 2), c("auto", 2), c("juez", 1), c("minutos", 1)]
             else:
                 cel += ["—"] * 4
         md.append(f"| {eid} | " + " | ".join(cel) + " |")
     tot = []
     for m in motores:
-        v = [f["final"] for f in filas if f["motor"] == m]; mins = [f["minutos"] for f in filas if f["motor"] == m]
-        tot += [f"**{statistics.mean(v):.2f}**", "", "", f"**{sum(mins):.0f}**"]
-    md.append("| **Media / total** | " + " | ".join(tot) + " |")
+        ps = sorted({f["pasada"] for f in filas if f["motor"] == m}); x = {p: [f for f in filas if f["motor"] == m and f["pasada"] == p and f["encargo"] != "F1P"] for p in ps}
+        tot += [f"**{statistics.mean(statistics.mean(f['final'] for f in x[p]) for p in ps if x[p]):.2f}** (" + " · ".join(f"{statistics.mean(f['final'] for f in x[p]):.2f}" for p in ps if x[p]) + ")",
+                "", "", " · ".join(f"{sum(f['minutos'] for f in x[p]):.0f}" for p in ps if x[p])]
+    md.append("| **Media / minutos por pasada (sin F1P)** | " + " | ".join(tot) + " |")
     (RES / "tablas_nivel2.md").write_text("\n".join(md) + "\n", encoding="utf-8")
     print("\n".join(md))
 

@@ -1,0 +1,6 @@
+[00:13:43] lmstudio p2 F7 Cálculo con datos insuficientes
+    auto=0.0  rc=1  7226.0 s  39 llamadas  243743 tok salida  entregados=0  error=HTTP 400: Failed to load model "qwen/qwen4-35b-a3b". Error: Failed to load model.
+      ✘ avisa de que falta la cohesión de las margas
+      ✘ avisa de que falta el nivel freático o las presiones de agua
+      ✘ pide los datos o da un análisis de sensibilidad o escenarios
+FIN nivel2 lmstudio p2 2026-12-14 02:14:09

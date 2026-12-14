@@ -1,0 +1,15 @@
+[14:51:39] gufo p2 F1P El mismo expediente de F1, pedido en 4 mensajes
+    parte 1: rc=0  16 llamadas  86 s
+    parte 2: rc=0  86 llamadas  1050 s
+    parte 3: rc=0  8 llamadas  1162 s
+    parte 4: rc=0  2 llamadas  1223 s
+    auto=0.81  rc=0  1223.3 s  112 llamadas  245015 tok salida  entregados=4  error=None
+      ✘ superficie en zona de policía 54.28 ha (±2 %)
+      ✔ superficie en zona de servidumbre 2.713 ha (±10 %)
+      ✔ sondeos en zona de policía ['S-03', 'S-11', 'S-37', 'S-40']
+      ✔ núcleo más cercano Villanueva del Cabezo a 1301.6 m
+      ✔ plano PDF entregado
+      ✔ informe Word entregado
+      ✔ el informe cita el art. 6 TRLA y el art. 9 o 78 RDPH
+      ✔ DXF con capas separadas y el contorno de C-2
+FIN nivel2 gufo p2 2026-12-13 15:12:14

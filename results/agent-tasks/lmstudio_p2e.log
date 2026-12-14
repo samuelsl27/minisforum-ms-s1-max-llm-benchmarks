@@ -1,0 +1,6 @@
+[00:09:53] lmstudio p2 A8 QGIS + BricsCAD: sondeos de la concesión al dibujo
+    auto=0.0  max_turnos  126.0 s  37 llamadas  3895 tok salida  bloqueos=0
+      ✘ puntos en su sitio: 0%
+      ✘ etiquetas junto a su punto: 0%
+      ✔ sin puntos de más (0 de más)
+FIN lmstudio p2 2026-12-14 00:12:14

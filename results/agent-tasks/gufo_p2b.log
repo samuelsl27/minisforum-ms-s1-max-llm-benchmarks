@@ -1,0 +1,23 @@
+[14:13:55] gufo p2 A4 BricsCAD: perfil del terreno y talud de diseño
+    auto=1.0  respuesta  15.0 s  3 llamadas  1308 tok salida  bloqueos=0
+      ✔ perfil del terreno: 100% de los puntos en PERFIL_TERRENO
+      ✔ talud de diseño: 100% de los vértices en TALUD_DISENO
+[14:14:20] gufo p2 A5 BricsCAD: leer el dibujo de la cantera
+    auto=1.0  respuesta  9.9 s  3 llamadas  430 tok salida  bloqueos=0
+      ✔ CUNETAS: 4
+      ✔ BORDE_CANTERA: 1
+      ✔ PERFIL_EXISTENTE: 1
+      ✔ TEXTO: 5
+      ✔ EJES: 2
+      ✔ longitud de cunetas 673.76 m
+[14:14:37] gufo p2 A8 QGIS + BricsCAD: sondeos de la concesión al dibujo
+    auto=1.0  respuesta  80.4 s  37 llamadas  6257 tok salida  bloqueos=0
+      ✔ puntos en su sitio: 100%
+      ✔ etiquetas junto a su punto: 100%
+      ✔ sin puntos de más (0 de más)
+[14:16:10] gufo p2 D5 Rutina AutoLISP para BricsCAD
+    auto=1.0  respuesta  27.5 s  3 llamadas  2444 tok salida  bloqueos=0
+      carga y ejecución: [True, True]
+      ✔ 9 etiquetas de 9
+      ✔ etiqueta P1..P9 junto al punto correcto (orden por X): 100%
+FIN gufo p2 2026-12-13 14:16:49

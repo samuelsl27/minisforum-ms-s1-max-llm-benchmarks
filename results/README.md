@@ -45,7 +45,7 @@ Field names are in Spanish: `fase` phase, `nombre` configuration name, `fecha` d
 | `servidor_mtp_1m_4.log` | 1M × 4: `load_failed` (each session reserves 24.5 GB) |
 | `diagnose.txt` | `gufo diagnose`: PASS on gfx1151 with ROCm 10.1.0 (machine fingerprint removed) |
 
-## `agent-tasks/`: real agent work, gufo vs LM Studio (2026-12-11 and 2026-12-12)
+## `agent-tasks/`: real agent work, gufo vs LM Studio (2026-12-11 to 2026-12-14)
 
 Scores, judge comments and console logs, in Spanish. `tarea` / `encargo` = task / assignment, `motor` = engine, `auto` / `nota_auto` = automatic score (0-1), `juez` = blind judge (0-10), `final` = combined score, `motivo_juez` = judge's reason, `llamadas` = tool calls, `fin` = how it ended.
 
@@ -54,8 +54,9 @@ Scores, judge comments and console logs, in Spanish. `tarea` / `encargo` = task 
 | `tablas.md`, `notas_finales.json` | **Level 1 final results**: 25 tasks, per block and per task |
 | `gufo_p1.log`, `lmstudio_p1.log`, `gufo_p1/`, `lmstudio_p1/` | Level 1 console output with every check, and per-task summary |
 | `validacion_comprobaciones.txt` | Check validation: reference solution = 1.0, empty answer = 0 |
-| `tablas_nivel2.md`, `notas_finales_nivel2.json` | **Level 2 final results**: 8 assignments through Hermes Agent |
+| `tablas_nivel2.md`, `notas_finales_nivel2.json` | **Level 2 final results**: 8 assignments through Hermes Agent. Its last row includes F7, which has no LM Studio score in run 2; the README compares the means without F7 |
 | `nivel2/*_p1.log`, `nivel2/*_p1/resumen.jsonl` | Level 2 console output and summary, **before** some checks were fixed: gufo F2 and F6 and LM Studio F5 show lower automatic scores than the final ones |
+| `gufo_p2*.log`, `lmstudio_p2*.log`, `gufo_p2/`, `lmstudio_p2/`, `nivel2/*_p2*` | **Run 2** (`_p2`): console output and summaries, **before** the checks were fixed. They also include the runs that were cancelled for outside reasons (two of F7 and one of F5 in LM Studio); the final tables leave those out |
 | `nivel2/gufo_p11/`, `nivel2/gufo_p12/` | F7 again with the 8,192-token reasoning cap |
 | `bucle/bucle.jsonl` | Loop investigation: one line per replay (`hasta` 33 = call 17, 3 = call 2; `bucle` = exact loop; `razon_chars` = reasoning length; `tokens_salida` = output tokens, `s` = seconds). The last 2 lines (`gufo_lanzador_tope`) check the final launcher. The model's text was removed |
 | `bucle/gufo_mtp.log`, `bucle/cadena.log` | Console output of the replays, of the hard set and of F7 with the cap |

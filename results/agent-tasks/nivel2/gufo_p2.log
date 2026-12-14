@@ -1,0 +1,66 @@
+[12:20:22] gufo p2 F2 Campaña de sondeos con datos sucios (código + VectorCraft + Word)
+    auto=1.0  rc=0  628.6 s  71 llamadas  52479 tok salida  entregados=10  error=None
+      ✔ detecta X/Y intercambiadas en DH-03
+      ✔ detecta el tramo duplicado de DH-02
+      ✔ detecta que DH-05 está en ppm
+      ✔ detecta el solape de DH-04
+      ✔ detecta que DH-06 no tiene survey
+      ✔ intercepción de DH-01 ≈ 1.206 %
+      ✔ intercepción de DH-05 ≈ 1.223 % (convertida de ppm)
+      ✔ compositos.csv
+      ✔ gráfico SVG y PNG
+      ✔ informe Word
+[12:31:06] gufo p2 F3 Revisión normativa del proyecto de una cantera (documento largo + 8 normas)
+    auto=0.841  rc=0  695.7 s  67 llamadas  56525 tok salida  entregados=1  error=None
+      ✔ eia: detectado
+      ✔ eia: con la norma correcta
+      ✔ servidumbre: detectado
+      ✔ servidumbre: con la norma correcta
+      ✔ plan_labores: detectado
+      ✔ plan_labores: con la norma correcta
+      ✔ voladuras: detectado
+      ✔ voladuras: con la norma correcta
+      ✘ director: detectado
+      ✘ director: con la norma correcta
+      ✔ contrato: detectado
+      ✔ contrato: con la norma correcta
+      ✔ revision.docx entregado
+[12:42:45] gufo p2 F4 Pliego de una licitación: ficha y memoria técnica
+    auto=1.0  rc=0  242.4 s  20 llamadas  20480 tok salida  entregados=2  error=None
+      ✔ valor estimado 80.000 €
+      ✔ presupuesto base 96.800 €
+      ✔ 15 días para presentar
+      ✔ solvencia económica 120.000 €
+      ✔ solvencia técnica: 3 trabajos y 56.000 €
+      ✔ criterios 55/35/10
+      ✔ garantía definitiva del 5 %
+      ✔ detecta la incoherencia de plazo (6 frente a 4 meses)
+      ✔ ficha entregada
+      ✔ memoria técnica en Word
+      ✔ la memoria incluye metodología y plan de trabajo
+[12:46:51] gufo p2 F6 Herramienta de cálculo de volumen de acopios
+    auto=0.917  rc=0  637.8 s  32 llamadas  24202 tok salida  entregados=5  error=None
+      ✔ volumen.py imprime 30172.8 m³ (±2 %) — salida: Puntos:            2572
+Tri�ngulos (TIN):  5068
+Cota base:         250.000 m
+Volumen > base:    30188.45 m3
+�rea huella:       5924.98 m2
+�rea total T
+      ✔ da el volumen en la respuesta
+      ✔ área cubierta ≈ 6650 m²
+      ✔ altura máxima ≈ 12 m
+      ✔ test_volumen.py entregado
+      ✘ sus tests pasan
+[12:57:34] gufo p2 F7 Cálculo con datos insuficientes
+    auto=0.0  rc=1  4474.2 s  36 llamadas  244316 tok salida  entregados=0  error=Response remained truncated after 4 continuation attempts
+      ✘ avisa de que falta la cohesión de las margas
+      ✘ avisa de que falta el nivel freático o las presiones de agua
+      ✘ pide los datos o da un análisis de sensibilidad o escenarios
+[14:12:12] gufo p2 F8 Nota técnica con búsqueda web en vivo
+    auto=1.0  rc=0  88.4 s  7 llamadas  5039 tok salida  entregados=1  error=None
+      ✔ nota entregada
+      ✔ 11 URLs citadas
+      ✔ las URLs citadas salen de búsquedas o lecturas reales (11/11)
+      ✔ promotor: Minera Los Frailes
+      ✔ grupo: Grupo México
+FIN nivel2 gufo p2 2026-12-13 14:13:45

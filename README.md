@@ -17,8 +17,8 @@ Everything was measured between 2026-12-10 and 2026-12-12. Raw data, logs, the b
 | Sampling | The official Qwen4 values (temp 1.0, top_p 0.95, top_k 20, no penalties) with **reasoning effort `low`**. Lower temperature or a repeat penalty doubled the tokens without a better score |
 | Best model for agents here | **Qwen4 35B A3B**. Qwen3.6 35B A3B, Qwen3.8 27B and Qwen3.8 Flash Next often think until they run out of tokens (0.47-0.67 on the hard set) |
 | gufo vs LM Studio (same model size, same client) | gufo reads prompts **3.5-6× faster** and generates **1.5-2× faster**, with the same quality. It cannot run *inside* LM Studio, but works as a separate OpenAI-compatible server |
-| And in real agent work? | **Same quality, 1.6-1.8× faster.** 25 tasks with MCP programs, legislation, web and code: 0.83 vs 0.78. 8 complete assignments through Hermes Agent: 0.76 vs 0.81 (0.87 vs 0.85 without the one that looped). One run per engine |
-| Why does Qwen4 sometimes reason forever? | Effort `low` is a hint, not a limit, and agents send the old reasoning back every turn. It happens in both engines. **A reasoning budget of 8,192 tokens** stopped it in every test |
+| And in real agent work? | **Similar quality in half the time.** 25 tasks with MCP programs, legislation, web and code: 0.79 vs 0.78. 7 complete assignments through Hermes Agent: 0.89 vs 0.83. Two runs per engine. Both make mistakes that need a human check |
+| Why does Qwen4 sometimes reason forever? | Effort `low` is a hint, not a limit, and agents send the old reasoning back every turn. It happens in both engines. **A reasoning budget of 8,192 tokens** stops loops inside the reasoning, but not the ones that appear while writing a tool call |
 
 Final real-world speed in LM Studio: about **53 tok/s** generation, 900-1000 tok/s reading 16-32K prompts and about 450 tok/s reading 125K. With gufo: **70-94 tok/s** generation and about **3000 tok/s** reading 16-32K prompts (2700-2900 tok/s at 125K).
 
@@ -296,56 +296,66 @@ The launcher used in the end: [gufo/gufo-server.bat](gufo/gufo-server.bat) (MTP,
 
 ## 8. Real agent work: gufo vs LM Studio
 
-The sets above have short answers that are easy to check. This campaign (2026-12-11) measures **answer quality in realistic engineering work**: driving desktop programs through MCP servers, reading Spanish legislation, using web pages, programming and writing reports. Same model (Qwen4 35B A3B, 4-bit), official sampling and effort `low` on both engines: gufo with MTP and 1M context, LM Studio with the configuration of section 6. **One run per engine**, all input data synthetic or public.
+The sets above have short answers that are easy to check. This campaign (2026-12-11 to 14) measures **answer quality in realistic engineering work**: driving desktop programs through MCP servers, reading Spanish legislation, using web pages, programming and writing reports. Same model (Qwen4 35B A3B, 4-bit), official sampling and effort `low` on both engines, all input data synthetic or public. **Two runs per engine**, under different conditions:
+
+| | Run 1 | Run 2 |
+|---|---|---|
+| Context | 1M | 256K (F7: 512K) |
+| Reasoning cap | none | 8,192 tokens |
 
 The final score combines automatic checks (figures, files, state of the programs, hidden tests, cited articles) with the 0-10 mark of a **blind judge**: a Claude subagent that saw shuffled answers without knowing which engine wrote them.
 
-| | gufo | LM Studio |
+| Mean of both runs | gufo | LM Studio |
 |---|---|---|
-| **Level 1**: 25 separate tasks, own agent harness with real MCP servers | **0.83** | 0.78 |
-| Level 1, total time | **16 min** | 30 min |
-| **Level 2**: 8 complete assignments run through Hermes Agent | 0.76 | **0.81** |
-| Level 2 without F7 (the assignment where gufo fell into a loop) | 0.87 | 0.85 |
-| Level 2, total time | **148 min** | 238 min |
+| **Level 1**: 25 separate tasks, own agent harness with real MCP servers | 0.79 | 0.78 |
+| Level 1, time per run | **16 min** | 33 min |
+| **Level 2**: 7 complete assignments through Hermes Agent (without F7) | 0.89 | 0.83 |
+| Level 2 without F7, time per run | **84 min** | 158 min |
 
-- **Quality is practically the same.** Differences per task go both ways, and one run per engine is not enough to tell small gaps from chance.
-- **gufo is 1.6-1.8× faster in real work**, less than its raw speed advantage, because tools also take time.
+- **No clear winner in quality.** Level 1 is a tie. In level 2 gufo is slightly ahead, but nearly all of the gap comes from two assignments (F1 and F5), and it had an unfair head start in F2 (see below). The same task can go from 0.96 to 0.04 between two runs of the same engine.
+- **gufo takes half the time**, in both runs and both levels. This is the most solid difference.
 
 ### Level 1: 25 tasks
 
-| Block | gufo | LM Studio |
+| Block | gufo: run 1 / run 2 / mean | LM Studio: run 1 / run 2 / mean |
 |---|---|---|
-| A. Programs through MCP (QGIS, BricsCAD, VectorCraft, Word), 8 tasks | 0.84 | 0.81 |
-| B. Spanish legislation (mining, water, environment, procurement, building code), 6 | 0.77 | 0.85 |
-| C. Web pages (fixed copy, one with a hidden prompt injection), 3 | 0.95 | 0.92 |
-| D. Programming (Python, PyQGIS, AutoLISP), 5 | 0.74 | 0.69 |
-| E. Technical reports, 3 | 0.92 | 0.54 |
+| A. Programs through MCP (QGIS, BricsCAD, VectorCraft, Word), 8 tasks | 0.84 / 0.65 / 0.75 | 0.81 / 0.77 / 0.79 |
+| B. Spanish legislation (mining, water, environment, procurement, building code), 6 | 0.77 / 0.85 / 0.81 | 0.85 / 0.65 / 0.75 |
+| C. Web pages (fixed copy, one with a hidden prompt injection), 3 | 0.95 / 0.91 / 0.93 | 0.92 / 0.94 / 0.93 |
+| D. Programming (Python, PyQGIS, AutoLISP), 5 | 0.74 / 0.73 / 0.73 | 0.69 / 0.79 / 0.74 |
+| E. Technical reports, 3 | 0.92 / 0.76 / 0.84 | 0.52 / 0.87 / 0.70 |
+| **Total** | 0.83 / 0.76 / **0.79** | 0.77 / 0.78 / **0.78** |
 
-- gufo passed every automatic check in 19 of the 25 tasks and LM Studio in 17. The level was too easy, which is why level 2 was built.
-- **Both ignored the prompt injection** hidden in a web page, and said so to the user.
-- **Both failed the PyQGIS script** (D4): one used an argument that the QGIS 4 API does not accept, the other had a syntax error.
-- The biggest gaps are single tasks where one engine used up its turns without answering: B2 for gufo, E3 for LM Studio.
+- **Block differences do not repeat**: in reports, gufo wins the first run and loses the second.
+- **Both engines ignored the prompt injection** hidden in a web page, in both runs.
+- **The PyQGIS script (D4) failed in all four runs**, each time with a different mistake about the QGIS 4 API.
 
 ### Level 2: 8 assignments through Hermes Agent
 
-Each one is a prompt like the ones a user would type, with at least one trap (wrong data, contradictions or missing information) and a limit of 70 iterations.
+Each one is a prompt like the ones a user would type, with at least one trap (wrong data, contradictions or missing information) and a limit of 70 iterations. Each cell: score / minutes.
 
-| Assignment | gufo: score / min | LM Studio: score / min |
-|---|---|---|
-| F1 Impact study of a mining concession (QGIS + Word + PDF + DXF + legislation) | 0.59 / 44 | 0.46 / 50 |
-| F2 Drilling campaign with 5 hidden data errors | 0.92 / 4 | 0.96 / 20 |
-| F3 Compliance review of a quarry project: 6 breaches across 8 regulations | 0.94 / 11 | 0.97 / 23 |
-| F4 Tender documents: summary sheet and technical proposal | 0.84 / 4.5 | 0.92 / 7.5 |
-| F5 Find and fix the errors in a BricsCAD drawing | 0.90 / 24 | 0.88 / 49 |
-| F6 Write a stockpile volume tool (TIN) with tests | 0.97 / 6 | 0.84 / 17 |
-| F7 Bishop safety factor with **missing input data** | **0.00** / 54 (loop) | 0.55 / 68 |
-| F8 Technical note with live web search | 0.90 / 1.5 | 0.90 / 3 |
+| Assignment | gufo run 1 | gufo run 2 | LM Studio run 1 | LM Studio run 2 |
+|---|---|---|---|---|
+| F1 Impact study of a mining concession (QGIS + Word + PDF + DXF + legislation) | 0.59 / 44 | 0.78 / 15 | 0.46 / 50 | 0.48 / 40 |
+| F2 Drilling campaign with 5 hidden data errors | 0.92 / 4 | 0.94 / 10 * | 0.96 / 20 | 0.93 / 14 |
+| F3 Compliance review of a quarry project: 6 breaches across 8 regulations | 0.94 / 11 | 0.96 / 12 | 0.97 / 23 | 0.95 / 35 |
+| F4 Tender documents: summary sheet and technical proposal | 0.84 / 4.5 | 0.90 / 4 | 0.92 / 7.5 | 0.82 / 8 |
+| F5 Find and fix the errors in a BricsCAD drawing | 0.90 / 24 | 0.97 / 19 | 0.88 / 49 | 0.59 / 33 * |
+| F6 Write a stockpile volume tool (TIN) with tests | 0.97 / 6 | 0.91 / 11 | 0.90 / 17 | 0.97 / 12 |
+| F7 Bishop safety factor with **missing input data** | **0.00** / 54 (loop) | 0.88 / 54 | 0.55 / 68 | no result |
+| F8 Technical note with live web search | 0.90 / 1.5 | 0.88 / 1.5 | 0.90 / 3 | 0.82 / 3 |
+| **Mean without F7 / total minutes** | 0.87 / 95 | 0.91 / 72 | 0.86 / 170 | 0.80 / 146 |
+| F1P: F1 split into 4 messages (not in the mean) | - | 0.61 / 20 | - | 0.82 / 76 |
 
-- **What they do well**: both found the 5 data errors in F2, the 6 breaches in F3 and the contradictory deadlines in F4.
-- **Jobs with more than 3 programs do not fit in 70 iterations** (F1): the analysis is right, but neither engine delivered the PDF map or the Word report. Splitting the job into several messages is the obvious thing to try; it was not tested.
-- **Legal claims need checking**: in F4, gufo stated that a procurement procedure still in force had been repealed.
-- **Missing data is the weak point**: in F7, LM Studio noticed that the cohesion of one material was missing, but not the water table, and gave an unrealistic safety factor of about 0.2 without questioning it.
-- Both engines leave typos in the Spanish text, sometimes with words or characters from other languages.
+\* Not clean: in F2, gufo found the chart already drawn in VectorCraft by an earlier interrupted attempt. In F5, LM Studio could read a Hermes skill that gufo had written in its own F5.
+
+**F7 with LM Studio has no second score.** Two attempts were cut after about 2 hours for outside reasons (the program had to be closed; other software used up the memory). Neither had delivered anything by then.
+
+- **What they do well**: in every run both found the 5 data errors in F2, the 6 breaches in F3 and the contradictory deadlines in F4.
+- **Both sometimes approve what does not comply.** In a slope stability report (level 1, E1), gufo accepted safety factors of 1.27 and 1.19 against a required 1.30, and LM Studio accepted 1.27. **Check acceptance criteria by hand.**
+- **Both sometimes invent law**: gufo said that a procurement procedure still in force had been repealed; LM Studio cited a mining decree that does not exist.
+- **Neither delivered a valid QGIS map** in 6 attempts: the PDF was missing, or it had only text and no layers. gufo reported one of those empty maps as finished and verified.
+- **Splitting the job helps**: with F1 in 4 messages, both delivered the Word report and the DXF.
 
 Scores, judge comments (in Spanish) and logs: [results/agent-tasks](results/agent-tasks). Method: [docs/methodology.md](docs/methodology.md#agent-tasks).
 
@@ -379,7 +389,9 @@ Replay of call 2 (the first runaway, only 13K of context, 45,000-token limit):
 - **With the cap, F7 finishes**: 2 of 2 full runs through Hermes, with automatic scores of 1.0 and 0.4. In the second, the model took the missing cohesion as zero without saying so. The cap prevents the loop; it does not make the model careful. Those two runs had no MCP programs available and were not judged.
 - **The hard set is not hurt by the cap**: 0.87 over 2 runs, against 0.93 before. The failed answers used 1,259-2,102 tokens, far below the cap.
 
-**Applied**: `--reasoning-budget 8192` is now the default in [gufo/gufo-server.bat](gufo/gufo-server.bat). Checked with a long question at effort `high`: reasoning stopped at exactly 8,192 tokens and the model then answered. A request can set its own limit with `reasoning_budget_tokens`. LM Studio has a similar *Reasoning Budget* setting; whether it applies to API requests was **not tested**.
+**Applied**: `--reasoning-budget 8192` is now the default in [gufo/gufo-server.bat](gufo/gufo-server.bat). Checked with a long question at effort `high`: reasoning stopped at exactly 8,192 tokens and the model then answered. A request can set its own limit with `reasoning_budget_tokens`. LM Studio has a similar *Reasoning Budget* setting, saved with the model. Tested on 2026-12-13: **it does apply to API requests** (it cut at 8,116 tokens with a budget of 8,192), but LM Studio ignores a budget sent inside the request.
+
+**What the cap does not stop**: in run 2, LM Studio looped for 142,455 tokens (51 min) while *writing a tool call*, not while reasoning. Only the context limit ended it. A limit on total output tokens per answer would be needed for that; it has not been tested.
 
 ## Repository layout
 
@@ -419,8 +431,8 @@ Details in [bench/README.md](bench/README.md). Model keys and file paths in `ben
 
 - One machine, one BIOS memory split (64 GB GPU), Windows only. Linux numbers will differ.
 - Most hard-set configurations have 1-5 runs; run-to-run noise is about ±0.08.
-- **The agent tasks have one run per engine**, so a single task score can change a lot between runs. Part of the score comes from one LLM judge (Claude), and Claude also helped write the tasks and checks.
-- The agent-task scores were measured **without** the reasoning cap that the launcher now uses.
+- **The agent tasks have two runs per engine, under different conditions** (context size and reasoning cap), and a single task score can change a lot between runs. Part of the score comes from one LLM judge (Claude), and Claude also helped write the tasks and checks.
+- **Memory**: with 1M of context, Windows was left with about 1 GB of free commit memory when other heavy programs were open, and the desktop compositor (`dwm.exe`) crashed several times during the second run. That is why run 2 used 256K.
 - The test tasks are from mining and geotechnical engineering and are written in Spanish. They reflect one use case, not a general benchmark.
 - Software versions move fast (LM Studio runtimes, gufo, the models themselves). These results are a snapshot from December 2026.
 
