@@ -117,9 +117,9 @@ Tablas: `resultados/tablas_nivel2.md`. Notas y motivos del juez: `resultados/not
 - Antes de cada pasada: un solo motor en marcha, QGIS y BricsCAD abiertos sin trabajo del usuario, y el gateway de Hermes sin sesiones de prueba vivas (`hermes/sesiones_hermes.py` las lista).
 
 ## 5. Pendiente
-- **Bionic con el tope de gufo**: falta la prueba dentro de la app (los mensajes están escritos en Bionic, sin enviar).
+- **Bionic con el tope de gufo**: falta la prueba dentro de la app (los mensajes están escritos en Bionic, sin enviar). Dos intentos del 2026-12-14 parados por falta de memoria (02:32 y 08:54). Hace falta un rato sin cálculos ni pruebas pesadas.
 - **F7 con LM Studio en la pasada 2**: sin resultado tras dos intentos cortados desde fuera. Repetirlo necesita unas 2 horas con el equipo libre; solo si el usuario lo pide.
-- **Límite de tokens totales por respuesta** (unos 32.000): propuesto, sin aplicar (§7).
+- **Límite de tokens totales por respuesta** (unos 32.000): aplicado el 2026-12-14 y comprobado en los dos motores (§7).
 - **Habilidades que Hermes guardó durante las pruebas**: decidir si se quedan (§7, incidencia 7).
 
 ## 6. El bucle de repetición de F7 (investigado el 2026-12-12)
@@ -209,7 +209,47 @@ Por la última, **la primera versión de este informe decía por error que los t
 ### El tope de razonamiento no corta todos los bucles
 En la F5 anulada, LM Studio entró en un bucle de **142.455 tokens (51 minutos)** mientras **escribía una llamada a herramienta**, no mientras razonaba. El tope de 8.192 no actúa ahí: lo cortó el límite de contexto, y después Hermes siguió. Con 1M de contexto probablemente habría durado más.
 
-**Propuesta, sin aplicar**: añadir un límite de tokens totales por respuesta, de unos 32.000. La respuesta más larga de gufo en el nivel 2 de esta pasada, sin contar F7, fue de 11.389 tokens, y la de LM Studio en F6, F8 y F1P, de 14.437. Falta comprobar dónde se pone en cada motor.
+#### Límite de 32.768 tokens por respuesta (aplicado el 2026-12-14, OK del usuario: «Sí, aplícalo»)
+Cuenta todo lo que genera el modelo en una respuesta: razonamiento, texto y llamadas a herramientas. No limita el encargo entero, que puede tener decenas de respuestas.
+
+| Dónde | Cambio | Estado |
+|---|---|---|
+| gufo | `--max-tokens 32768` en `gufo-servidor.bat`, como quinto argumento (`-1` lo quita). Vale para toda petición que no traiga su propio límite, según su código | Aplicado. Lanzador probado en seco con 4 combinaciones de argumentos. **Comprobado con el modelo cargado** (tabla de abajo) |
+| LM Studio | `llm.prediction.maxPredictedTokens` = 32768 en los ajustes guardados de Qwen4 35B A3B | Aplicado y **comprobado por la API** (tabla de abajo) |
+| Hermes | Nada: no tiene ese ajuste, lo deja al servidor (lo dice en su `config.yaml`) | — |
+| Bionic | Nada: su entrada de gufo ya lleva `maxOutputTokens: 32768` | Puesto desde el 2026-12-11 |
+
+**Por qué 32.768.** Con el tope de razonamiento, la respuesta más larga registrada fue de 11.762 tokens en gufo (484 respuestas del nivel 2) y de 14.437 en LM Studio (F6, F8 y F1P; el resto, sin medir). Deja más del doble de margen.
+
+**Qué hace Hermes si una respuesta llega al límite** (leído en `agent/turn_truncation.py`, v0.23.6):
+- Si es texto repetido, para y lo dice. Si es texto normal, pide que continúe, hasta 4 veces.
+- Si es una llamada a herramienta, **no ejecuta nada a medias**: la repite hasta 4 veces y, si sigue igual, termina el turno con un aviso.
+
+**Comprobación en LM Studio** (2026-12-14, 08:38; modelo cargado con 49.152 de contexto)
+
+| Límite guardado | Petición | Resultado |
+|---|---|---|
+| 400 (puesto solo para la prueba) | Escribir los números del 1 al 12.000 | Corta en 400 exactos, `finish_reason: length` |
+| 400 | Lo mismo, dentro de una llamada a herramienta | Corta en 400 exactos, todavía razonando: no llegó a escribir la llamada |
+| 32.768 | Pregunta corta | Responde bien: 200 tokens, `stop` |
+| 32.768 | Con `max_tokens: 600` en la petición | Corta en 600: un límite menor en la petición se respeta |
+| 32.768 | Escribir los números del 1 al 12.000 | El modelo paró solo a los 4.804 tokens: **no llegó a alcanzar los 32.768** |
+
+Es decir: está comprobado que el ajuste guardado corta las respuestas por la API; con el valor definitivo no se ha visto un corte real. Al terminar, el fichero quedó igual que tras aplicarlo (SHA-256 `50fbc828…`).
+
+**Comprobación en gufo** (2026-12-14, 08:52-08:54; mismas opciones que el lanzador, salvo contexto de 49.152 y caché en RAM apagada, para gastar menos memoria)
+
+| `--max-tokens` | Petición | Resultado |
+|---|---|---|
+| 400 | Escribir los números del 1 al 12.000 | Corta en 400 exactos, `finish_reason: length` |
+| 400 | Lo mismo, dentro de una llamada a herramienta | Corta en 400 exactos |
+| 400 | Pregunta corta | Responde bien: 272 tokens, `stop` |
+| 400 | Con `max_tokens: 900` en la petición | Llega a 900: **manda el límite de la petición**, aunque sea mayor |
+| 32.768 | Escribir los números del 1 al 12.000 | El modelo paró solo a los 6.472 tokens: tampoco llegó a alcanzar los 32.768 |
+
+**Límites de esta medida**
+- No impide el bucle, lo corta antes. En el peor caso, si se repitiera en los 4 reintentos, sumaría unos 123.000 tokens: casi lo mismo que el bucle visto. Lo esperable es que el reintento salga bien, pero no está medido.
+- Un fichero de más de 32.000 tokens (unas 70 páginas) escrito en una sola llamada no saldría: habría que pedirlo por partes.
 
 ### Incidencias
 1. **El escritorio de Windows se cayó 7 veces el 2026-12-13 por falta de memoria** (13:51, 14:11, 19:48, 22:27, 22:53, 22:59 y 23:09). Es el proceso `dwm.exe`, el que dibuja la pantalla, con el código `0xc00001ad`: «no se ha podido asignar más memoria». Windows lo reinicia solo. Todas ocurrieron durante estas pruebas, con los cálculos de otro programa y otros programas abiertos a la vez; la del 23:09, al poco de arrancar gufo. Con gufo a 1M quedaban 0,9 GB libres (2026-12-14, 00:02), y a 256K también, hasta que Windows amplía el archivo de paginación. Desde las 23:21, un vigilante para el gufo de la prueba si la memoria libre baja de 3 GB o el escritorio vuelve a caerse.

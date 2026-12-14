@@ -391,7 +391,9 @@ Replay of call 2 (the first runaway, only 13K of context, 45,000-token limit):
 
 **Applied**: `--reasoning-budget 8192` is now the default in [gufo/gufo-server.bat](gufo/gufo-server.bat). Checked with a long question at effort `high`: reasoning stopped at exactly 8,192 tokens and the model then answered. A request can set its own limit with `reasoning_budget_tokens`. LM Studio has a similar *Reasoning Budget* setting, saved with the model. Tested on 2026-12-13: **it does apply to API requests** (it cut at 8,116 tokens with a budget of 8,192), but LM Studio ignores a budget sent inside the request.
 
-**What the cap does not stop**: in run 2, LM Studio looped for 142,455 tokens (51 min) while *writing a tool call*, not while reasoning. Only the context limit ended it. A limit on total output tokens per answer would be needed for that; it has not been tested.
+**What the cap does not stop**: in run 2, LM Studio looped for 142,455 tokens (51 min) while *writing a tool call*, not while reasoning. Only the context limit ended it. Hermes has no setting for it, so the limit has to be on the server.
+
+**Limit on total tokens per answer (applied on 2026-12-14): 32,768**, as `--max-tokens` in the gufo launcher and as the maximum response length (`llm.prediction.maxPredictedTokens`) saved with the model in LM Studio. The longest good answer measured with the reasoning cap had 11,762 tokens in gufo and 14,437 in LM Studio (partial data). Checked through the API with a limit of 400: both engines stop at exactly 400 tokens with `finish_reason: length`, also inside a tool-call request. No test answer reached the full 32,768. In gufo, a larger `max_tokens` in the request wins over the server value. It does not prevent the loop, only makes it shorter: Hermes retries a cut tool call up to 4 times.
 
 ## Repository layout
 
