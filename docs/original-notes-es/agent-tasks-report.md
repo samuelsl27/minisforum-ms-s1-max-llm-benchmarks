@@ -117,7 +117,7 @@ Tablas: `resultados/tablas_nivel2.md`. Notas y motivos del juez: `resultados/not
 - Antes de cada pasada: un solo motor en marcha, QGIS y BricsCAD abiertos sin trabajo del usuario, y el gateway de Hermes sin sesiones de prueba vivas (`hermes/sesiones_hermes.py` las lista).
 
 ## 5. Pendiente
-- **Bionic con el tope de gufo**: falta la prueba dentro de la app (los mensajes están escritos en Bionic, sin enviar). Dos intentos del 2026-12-14 parados por falta de memoria (02:32 y 08:54). Hace falta un rato sin cálculos ni pruebas pesadas.
+- **Bionic con el tope de gufo**: hecho el 2026-12-14 (§6). El tope funciona dentro de la app.
 - **F7 con LM Studio en la pasada 2**: sin resultado tras dos intentos cortados desde fuera. Repetirlo necesita unas 2 horas con el equipo libre; solo si el usuario lo pide.
 - **Límite de tokens totales por respuesta** (unos 32.000): aplicado el 2026-12-14 y comprobado en los dos motores (§7).
 - **Habilidades que Hermes guardó durante las pruebas**: decidir si se quedan (§7, incidencia 7).
@@ -164,8 +164,27 @@ El tope evita el bucle y el derroche, pero **no garantiza que el modelo avise de
 
 ### Aplicado en gufo (2026-12-12, OK del usuario: «Sí, ponlo»)
 - `--reasoning-budget 8192` en `scripts\gufo\gufo-servidor.bat`, como cuarto argumento (`-1` = sin tope). Vale para Hermes y Bionic.
-- Comprobado con el lanzador por defecto: una pregunta larga con esfuerzo `high` se corta en 8.192 tokens de razonamiento exactos y después responde; con `reasoning_budget_tokens: 500` en la petición, en 500. La llamada 2 de F7, repetida 2 veces, acaba en acción (11.432 y 330 tokens). Hermes responde bien a una pregunta sencilla. Bionic no se ha vuelto a probar.
+- Comprobado con el lanzador por defecto: una pregunta larga con esfuerzo `high` se corta en 8.192 tokens de razonamiento exactos y después responde; con `reasoning_budget_tokens: 500` en la petición, en 500. La llamada 2 de F7, repetida 2 veces, acaba en acción (11.432 y 330 tokens). Hermes responde bien a una pregunta sencilla. Bionic, comprobado el 2026-12-14 (más abajo).
 - **LM Studio** (2026-12-13): el *Reasoning Budget* guardado en el modelo **sí se aplica a las peticiones que llegan por la API**, y está puesto en **8.192**, igual que en gufo. Con 500 cortó a los 500 y a los 497 tokens; con 8.192, a los 8.116, y después contestó. En cambio, LM Studio **ignora** los topes enviados en la petición (`reasoning_budget_tokens`, `reasoning_budget`, `thinking_budget`): con 500 pedidos razonó más de 11.700 tokens.
+
+### Comprobado en Bionic (2026-12-14, 10:39)
+Una pregunta larga enviada desde la app (nivel Bajo, gufo con 48K, tope de 8.192 y límite de 32.768): Bishop simplificado a mano, con 12 dovelas y cinco círculos, en un talud seco de 20 m y 45° (c' = 15 kPa, φ' = 28°, γ = 20 kN/m³).
+
+- **El tope funciona en Bionic**: el razonamiento se corta a media frase en **8.192 tokens exactos** (contados con el vocabulario del modelo) y después responde con 1.962. En total, 118 s a 89 tok/s.
+- **La respuesta parece rigurosa, pero está mal.** Justo antes del corte, el razonamiento decía que aún tenía que calcular los números; las tablas salieron después, ya sin razonar. La fórmula tiene mα en el denominador del cociente global, cuando divide el término resistente de cada dovela.
+- Contraste con un Bishop propio de 12 dovelas (cálculo rápido, sin comparar con otro programa):
+
+| Círculo (centro) | Modelo | Cálculo propio |
+|---|---|---|
+| 1 (−3; 27) | 1,50 | 1,05 |
+| 2 (0; 30) | 1,32 | 1,15 |
+| 3 (−6; 26) | 1,36 | 1,09 |
+| 4 (−1; 32) | 1,24 | 1,14 |
+| 5 (4; 34) | **1,17, «mínimo»** | 1,39, el mayor de los cinco |
+
+Entre los círculos que pasan por el pie, el cálculo propio baja hasta 1,03; el modelo da 1,17 como mínimo. Una sola prueba no permite decir si sin el tope habría acertado. Sí confirma que un factor de seguridad no se puede pedir «de cabeza»: hay que calcularlo con un programa de estabilidad.
+
+Datos (no publicados): `resultados/bionic_tope/`.
 
 ## 7. Segunda pasada (2026-12-13 y 14): condiciones, correcciones e incidencias
 
